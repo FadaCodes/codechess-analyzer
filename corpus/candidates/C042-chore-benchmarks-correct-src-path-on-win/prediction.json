@@ -1,0 +1,77 @@
+{
+  "aviso": "Predicción de CodeChess. No la mires antes de etiquetar el caso: sesgaría la etiqueta.",
+  "move": {
+    "classification": "neutral",
+    "natures": [
+      "refactoring",
+      "feature"
+    ]
+  },
+  "plies": [
+    {
+      "file": "benchmarks/fetch/bench.mts",
+      "symbol": "imports",
+      "classification": "neutral",
+      "natures": [
+        "refactoring"
+      ],
+      "loss": 0,
+      "rules": []
+    },
+    {
+      "file": "benchmarks/fetch/bench.mts",
+      "symbol": "src",
+      "classification": "neutral",
+      "natures": [
+        "refactoring"
+      ],
+      "loss": 0,
+      "rules": []
+    },
+    {
+      "file": "benchmarks/fetch/bench.mts",
+      "symbol": "makeApp",
+      "classification": "neutral",
+      "natures": [
+        "refactoring"
+      ],
+      "loss": 5.7,
+      "rules": [
+        "TYPE-ANY-001",
+        "TYPE-ANY-001",
+        "TYPE-ANY-001",
+        "TYPE-ANY-001"
+      ]
+    },
+    {
+      "file": "benchmarks/fetch/bench.mts",
+      "symbol": "user",
+      "classification": "neutral",
+      "natures": [
+        "feature"
+      ],
+      "loss": 0,
+      "rules": []
+    },
+    {
+      "file": "benchmarks/fetch/bench.mts",
+      "symbol": "mw",
+      "classification": "neutral",
+      "natures": [
+        "feature"
+      ],
+      "loss": 0,
+      "rules": []
+    },
+    {
+      "file": "benchmarks/fetch/bench.mts",
+      "symbol": "cases",
+      "classification": "neutral",
+      "natures": [
+        "refactoring"
+      ],
+      "loss": 0,
+      "rules": []
+    }
+  ]
+}

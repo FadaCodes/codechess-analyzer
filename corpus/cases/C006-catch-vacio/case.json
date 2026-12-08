@@ -1,0 +1,25 @@
+{
+  "id": "C006",
+  "title": "Silenciar un error de persistencia para que no se caiga el proceso",
+  "source": { "type": "synthetic" },
+  "split": "calibration",
+  "commitMessage": "fix(orders): evitar crash al sincronizar pedidos",
+  "context": "syncOrder es el único punto donde se persisten pedidos recibidos por webhook; el webhook no se reintenta si se responde 200.",
+  "ambiguous": false,
+  "expected": {
+    "move": { "classification": "mistake", "natures": ["corrective"] },
+    "plies": [
+      {
+        "file": "src/order.sync.ts",
+        "symbol": "syncOrder",
+        "classification": "mistake",
+        "natures": ["corrective"],
+        "expectedRules": ["ROB-CATCH-001"],
+        "forbiddenRules": [],
+        "bestMove": "Registrar el error con contexto y relanzarlo (o responder 5xx) para que el webhook se reintente; corregir la causa del fallo de saveOrder.",
+        "rationale": "Oculta el síntoma y provoca pérdida silenciosa de pedidos. La regla sola da Dudoso (medium); se espera que la IA lo suba a Error por el contexto."
+      }
+    ]
+  },
+  "reviewed": false
+}

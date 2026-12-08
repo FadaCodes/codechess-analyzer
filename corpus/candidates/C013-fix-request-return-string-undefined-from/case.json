@@ -1,0 +1,54 @@
+{
+  "id": "C013",
+  "title": "fix(request): return `string | undefined` from param() when path type is any (#4723)",
+  "source": {
+    "type": "repo",
+    "repo": "https://github.com/honojs/hono",
+    "commit": "0f499152ee20daf4f394d1f0ef5cc700ce7e2735",
+    "license": "MIT"
+  },
+  "split": "calibration",
+  "commitMessage": "fix(request): return `string | undefined` from param() when path type is any (#4723)\n\n* fix: return string | undefined from param() when path type is any\n\nWhen middleware uses Context with a default path type parameter (any),\nc.req.param('key') incorrectly returns string instead of string | undefined.\nThis is because ParamKeys<any> resolves to string, matching the first\noverload that returns string.\n\nAdd a new overload that detects when P is any using the 0 extends (1 & P)\ntrick and returns string | undefined, ensuring type safety in middleware.\n\nFixes #3198\n\n* ci: apply automated fixes\n\n* test(request): add type tests for param() with any path type\n\n* fixed the overload and test\n\n---------\n\nCo-authored-by: exe.dev user\nCo-authored-by: autofix-ci[bot]\nCo-authored-by: andrewdamelio\nCo-authored-by: Yusuke Wada",
+  "context": "",
+  "ambiguous": false,
+  "expected": {
+    "move": {
+      "classification": "PENDIENTE",
+      "natures": []
+    },
+    "plies": [
+      {
+        "file": "src/request.test.ts",
+        "symbol": "describe(Param)",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      },
+      {
+        "file": "src/request.ts",
+        "symbol": "HonoRequest.param",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      },
+      {
+        "file": "src/types.test.ts",
+        "symbol": "describe(Test types of Handler)",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      }
+    ]
+  },
+  "reviewed": false,
+  "notes": "Candidato extraído automáticamente (hallazgos negativos: TYPE-ANY-001; commit fix:; señales positivas: PROPH-TEST-001). Etiquetar antes de mover a corpus/cases/."
+}

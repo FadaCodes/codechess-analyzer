@@ -1,0 +1,64 @@
+{
+  "id": "C044",
+  "title": "Revert \" fix(etag): resolve incorrect incremental hashing for chunked responses (#5199)\"",
+  "source": {
+    "type": "repo",
+    "repo": "https://github.com/honojs/hono",
+    "commit": "7075369e1f6161e04a227eba37373469c09fc743",
+    "license": "MIT"
+  },
+  "split": "test",
+  "commitMessage": "Revert \" fix(etag): resolve incorrect incremental hashing for chunked responses (#5199)\"\n\nThis reverts commit 8a5852d4c1d0c9bc46460d679e6f54a6d88575a1.",
+  "context": "",
+  "ambiguous": false,
+  "expected": {
+    "move": {
+      "classification": "PENDIENTE",
+      "natures": []
+    },
+    "plies": [
+      {
+        "file": "src/middleware/etag/digest.ts",
+        "symbol": "mergeBuffers",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      },
+      {
+        "file": "src/middleware/etag/digest.ts",
+        "symbol": "generateDigest",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      },
+      {
+        "file": "src/middleware/etag/index.test.ts",
+        "symbol": "describe(Etag Middleware)",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      },
+      {
+        "file": "src/middleware/etag/index.test.ts",
+        "symbol": "describe(Etag Middleware).start",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      }
+    ]
+  },
+  "reviewed": false,
+  "notes": "Candidato extraído automáticamente (hallazgos negativos: PERF-AWAIT-001). Etiquetar antes de mover a corpus/cases/."
+}

@@ -1,0 +1,84 @@
+{
+  "id": "C042",
+  "title": "chore(benchmarks): correct src path on Windows, add json and middleware cases (#5173)",
+  "source": {
+    "type": "repo",
+    "repo": "https://github.com/honojs/hono",
+    "commit": "e42aac272353162830f7e593d7052b13d16e9b44",
+    "license": "MIT"
+  },
+  "split": "calibration",
+  "commitMessage": "chore(benchmarks): correct src path on Windows, add json and middleware cases (#5173)\n\nThe default src path was computed with `URL.pathname`, which yields\n`/C:/sources/hono/src` on Windows and, after `pathToFileURL`, the broken\npath `C:\\C:\\sources\\hono\\src`. `fileURLToPath` is correct on all platforms.\n\nAlso adds two cases:\n\n- `json GET /user` isolates the `c.json()` response path, which was\n  previously only measured inside `body POST /json` mixed with request\n  body parsing.\n- `middleware GET /mw/hello` covers the multi-handler `compose` dispatch\n  path, which none of the existing cases exercised.",
+  "context": "",
+  "ambiguous": false,
+  "expected": {
+    "move": {
+      "classification": "PENDIENTE",
+      "natures": []
+    },
+    "plies": [
+      {
+        "file": "benchmarks/fetch/bench.mts",
+        "symbol": "imports",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      },
+      {
+        "file": "benchmarks/fetch/bench.mts",
+        "symbol": "src",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      },
+      {
+        "file": "benchmarks/fetch/bench.mts",
+        "symbol": "makeApp",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      },
+      {
+        "file": "benchmarks/fetch/bench.mts",
+        "symbol": "user",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      },
+      {
+        "file": "benchmarks/fetch/bench.mts",
+        "symbol": "mw",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      },
+      {
+        "file": "benchmarks/fetch/bench.mts",
+        "symbol": "cases",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      }
+    ]
+  },
+  "reviewed": false,
+  "notes": "Candidato extraído automáticamente (hallazgos negativos: TYPE-ANY-001). Etiquetar antes de mover a corpus/cases/."
+}

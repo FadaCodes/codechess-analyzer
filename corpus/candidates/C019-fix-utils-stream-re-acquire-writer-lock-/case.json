@@ -1,0 +1,54 @@
+{
+  "id": "C019",
+  "title": "fix(utils/stream): re-acquire writer lock when pipe() throws (#4988)",
+  "source": {
+    "type": "repo",
+    "repo": "https://github.com/honojs/hono",
+    "commit": "cd31bc196eb234bcaaae18ecf889784cf30004fd",
+    "license": "MIT"
+  },
+  "split": "calibration",
+  "commitMessage": "fix(utils/stream): re-acquire writer lock when pipe() throws (#4988)",
+  "context": "",
+  "ambiguous": false,
+  "expected": {
+    "move": {
+      "classification": "PENDIENTE",
+      "natures": []
+    },
+    "plies": [
+      {
+        "file": "src/utils/stream.test.ts",
+        "symbol": "describe(StreamingApi)",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      },
+      {
+        "file": "src/utils/stream.test.ts",
+        "symbol": "describe(StreamingApi).start",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      },
+      {
+        "file": "src/utils/stream.ts",
+        "symbol": "StreamingApi.pipe",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      }
+    ]
+  },
+  "reviewed": false,
+  "notes": "Candidato extraído automáticamente (hallazgos negativos: ROB-FLOAT-001; commit fix:; señales positivas: PROPH-TEST-001). Etiquetar antes de mover a corpus/cases/."
+}

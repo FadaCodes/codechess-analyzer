@@ -1,0 +1,49 @@
+{
+  "aviso": "Predicción de CodeChess. No la mires antes de etiquetar el caso: sesgaría la etiqueta.",
+  "move": {
+    "classification": "good",
+    "natures": [
+      "prophylactic",
+      "corrective"
+    ]
+  },
+  "plies": [
+    {
+      "file": "src/request.test.ts",
+      "symbol": "describe(Param)",
+      "classification": "neutral",
+      "natures": [
+        "prophylactic",
+        "corrective"
+      ],
+      "loss": 5.7,
+      "rules": [
+        "TYPE-ANY-001"
+      ]
+    },
+    {
+      "file": "src/request.ts",
+      "symbol": "HonoRequest.param",
+      "classification": "good",
+      "natures": [
+        "corrective",
+        "prophylactic"
+      ],
+      "loss": 0,
+      "rules": [
+        "PROPH-TEST-001"
+      ]
+    },
+    {
+      "file": "src/types.test.ts",
+      "symbol": "describe(Test types of Handler)",
+      "classification": "neutral",
+      "natures": [
+        "prophylactic",
+        "corrective"
+      ],
+      "loss": 0,
+      "rules": []
+    }
+  ]
+}

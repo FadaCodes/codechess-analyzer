@@ -1,0 +1,23 @@
+{
+  "aviso": "Predicción de CodeChess. No la mires antes de etiquetar el caso: sesgaría la etiqueta.",
+  "move": {
+    "classification": "neutral",
+    "natures": [
+      "feature"
+    ]
+  },
+  "plies": [
+    {
+      "file": "src/context.ts",
+      "symbol": "ExecutionContext",
+      "classification": "neutral",
+      "natures": [
+        "feature"
+      ],
+      "loss": 7.1,
+      "rules": [
+        "TYPE-ANY-001"
+      ]
+    }
+  ]
+}

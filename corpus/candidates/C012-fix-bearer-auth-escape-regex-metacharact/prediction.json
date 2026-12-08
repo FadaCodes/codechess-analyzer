@@ -1,0 +1,37 @@
+{
+  "aviso": "Predicción de CodeChess. No la mires antes de etiquetar el caso: sesgaría la etiqueta.",
+  "move": {
+    "classification": "neutral",
+    "natures": [
+      "prophylactic",
+      "corrective"
+    ]
+  },
+  "plies": [
+    {
+      "file": "src/middleware/bearer-auth/index.test.ts",
+      "symbol": "describe(Bearer Auth with prefix containing regex metacharacters)",
+      "classification": "neutral",
+      "natures": [
+        "prophylactic",
+        "corrective"
+      ],
+      "loss": 0,
+      "rules": []
+    },
+    {
+      "file": "src/middleware/bearer-auth/index.ts",
+      "symbol": "bearerAuth",
+      "classification": "neutral",
+      "natures": [
+        "corrective",
+        "prophylactic"
+      ],
+      "loss": 6,
+      "rules": [
+        "PERF-AWAIT-001",
+        "PROPH-TEST-001"
+      ]
+    }
+  ]
+}

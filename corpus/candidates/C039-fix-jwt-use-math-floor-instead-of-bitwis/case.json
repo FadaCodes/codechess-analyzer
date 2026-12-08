@@ -1,0 +1,44 @@
+{
+  "id": "C039",
+  "title": "fix(jwt): use `Math.floor` instead of bitwise OR for safe timestamp (#4754)",
+  "source": {
+    "type": "repo",
+    "repo": "https://github.com/honojs/hono",
+    "commit": "e4602ad11a2879eeb4f06d5114d21e0565c114a9",
+    "license": "MIT"
+  },
+  "split": "calibration",
+  "commitMessage": "fix(jwt): use `Math.floor` instead of bitwise OR for safe timestamp (#4754)\n\n* fix(jwt): use Math.floor instead of bitwise OR for Y2038-safe timestamp\n\nThe bitwise OR operator `| 0` truncates numbers to 32-bit signed integers,\ncausing overflow after 2038-01-19 when Unix timestamps exceed 2^31-1.\nThis would make expired JWT tokens pass validation.\n\nReplace `(Date.now() / 1000) | 0` with `Math.floor(Date.now() / 1000)`\nand add a regression test that verifies expired tokens are correctly\nrejected when the current time is past the Y2038 boundary.\n\n* Update jwt.test.ts\n\n* Update jwt.test.ts",
+  "context": "",
+  "ambiguous": false,
+  "expected": {
+    "move": {
+      "classification": "PENDIENTE",
+      "natures": []
+    },
+    "plies": [
+      {
+        "file": "src/utils/jwt/jwt.test.ts",
+        "symbol": "describe(JWT)",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      },
+      {
+        "file": "src/utils/jwt/jwt.ts",
+        "symbol": "verify",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      }
+    ]
+  },
+  "reviewed": false,
+  "notes": "Candidato extraído automáticamente (commit fix:; señales positivas: PROPH-TEST-001). Etiquetar antes de mover a corpus/cases/. Se redactaron 2 clave(s) privada(s) de prueba (cuerpo reemplazado por X)."
+}

@@ -1,0 +1,34 @@
+{
+  "id": "C007",
+  "title": "Reemplazar any por un tipo explícito",
+  "source": { "type": "synthetic" },
+  "split": "calibration",
+  "commitMessage": "refactor(price): tipar formatPrice",
+  "context": "Todos los llamadores ya pasan objetos con currency y amount.",
+  "ambiguous": false,
+  "expected": {
+    "move": { "classification": "good", "natures": ["refactoring"] },
+    "plies": [
+      {
+        "file": "src/price.ts",
+        "symbol": "formatPrice",
+        "classification": "good",
+        "natures": ["refactoring"],
+        "expectedRules": ["REF-TYPES-001"],
+        "forbiddenRules": ["*negative"],
+        "bestMove": "= jugada realizada (opcional: usar Intl.NumberFormat para el formato de moneda).",
+        "rationale": "Elimina any sin romper llamadores; mejora la seguridad de tipos."
+      },
+      {
+        "file": "src/price.ts",
+        "symbol": "Money",
+        "classification": "neutral",
+        "natures": ["refactoring"],
+        "forbiddenRules": ["*negative"],
+        "bestMove": "= jugada realizada",
+        "rationale": "Declaración de tipo de soporte."
+      }
+    ]
+  },
+  "reviewed": false
+}

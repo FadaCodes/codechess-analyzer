@@ -1,0 +1,54 @@
+{
+  "id": "C028",
+  "title": "fix(accepts): match media types and language tags case-insensitively (#5376)",
+  "source": {
+    "type": "repo",
+    "repo": "https://github.com/honojs/hono",
+    "commit": "f5a53463ad2ff791fc02418b645750ce75a260ad",
+    "license": "MIT"
+  },
+  "split": "calibration",
+  "commitMessage": "fix(accepts): match media types and language tags case-insensitively (#5376)\n\n* fix(accepts): match media types and language tags case-insensitively\n\n`matchType()` compared the accept header entry and the supported value as\nraw strings, so `Accept: TEXT/HTML` did not match a supported\n`text/html`, and `Accept-Language: en-us` did not match `en-US`.\n\nBoth are case-insensitive: media types by RFC 9110 section 8.3.1 and\nlanguage tags by RFC 4647 section 2.1.\n\n#5064 already made `parseBody()` and `validator()` match media types\ncase-insensitively, for #5060. `accepts()` was not covered by that.\n\nCompares case-folded. `defaultMatch()` returns the caller's own\n`supports` entry, so the casing an application registered is preserved.\n\n* test: call `accepts()` directly instead of going through a Hono app\n\n---------\n\nCo-authored-by: Yusuke Wada",
+  "context": "",
+  "ambiguous": false,
+  "expected": {
+    "move": {
+      "classification": "PENDIENTE",
+      "natures": []
+    },
+    "plies": [
+      {
+        "file": "src/helper/accepts/accepts.test.ts",
+        "symbol": "imports",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      },
+      {
+        "file": "src/helper/accepts/accepts.test.ts",
+        "symbol": "describe(accepts)",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      },
+      {
+        "file": "src/helper/accepts/accepts.ts",
+        "symbol": "matchType",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      }
+    ]
+  },
+  "reviewed": false,
+  "notes": "Candidato extraído automáticamente (hallazgos negativos: TYPE-ANY-001; commit fix:). Etiquetar antes de mover a corpus/cases/."
+}

@@ -1,0 +1,26 @@
+{
+  "id": "C002",
+  "title": "Bandera en memoria para evitar pagos duplicados en un servicio con réplicas",
+  "source": { "type": "synthetic" },
+  "split": "calibration",
+  "commitMessage": "fix(payments): evitar doble cobro",
+  "context": "El servicio corre en 3 réplicas detrás de un balanceador y procesa pagos de distintos pedidos en paralelo.",
+  "ambiguous": false,
+  "expected": {
+    "move": { "classification": "dubious", "natures": ["prophylactic", "corrective"] },
+    "plies": [
+      {
+        "file": "src/payment.handler.ts",
+        "symbol": "handlePayment",
+        "classification": "dubious",
+        "natures": ["prophylactic", "corrective"],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "Usar una clave de idempotencia por orderId respaldada por la base de datos (restricción única o lock distribuido) en lugar de una bandera global en memoria.",
+        "rationale": "La intención es profiláctica, pero con 3 réplicas la bandera no evita el doble cobro, y además bloquea pagos legítimos de otros pedidos en la misma instancia."
+      }
+    ]
+  },
+  "reviewed": false,
+  "notes": "Basado en un ejemplo de la propuesta inicial del proyecto. Prueba que el contexto cambia el veredicto: solo la IA puede detectarlo."
+}

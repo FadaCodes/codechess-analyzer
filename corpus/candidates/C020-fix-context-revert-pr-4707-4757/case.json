@@ -1,0 +1,54 @@
+{
+  "id": "C020",
+  "title": "fix(context): revert PR #4707 (#4757)",
+  "source": {
+    "type": "repo",
+    "repo": "https://github.com/honojs/hono",
+    "commit": "212c64f2c262c60585e4d80d547fb154fd8b9a16",
+    "license": "MIT"
+  },
+  "split": "calibration",
+  "commitMessage": "fix(context): revert PR #4707 (#4757)",
+  "context": "",
+  "ambiguous": false,
+  "expected": {
+    "move": {
+      "classification": "PENDIENTE",
+      "natures": []
+    },
+    "plies": [
+      {
+        "file": "src/context.ts",
+        "symbol": "Context.#useFastPath",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      },
+      {
+        "file": "src/context.ts",
+        "symbol": "Context.text",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      },
+      {
+        "file": "src/context.ts",
+        "symbol": "Context.json",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      }
+    ]
+  },
+  "reviewed": false,
+  "notes": "Candidato extraído automáticamente (hallazgos negativos: TYPE-ANY-001; commit fix:). Etiquetar antes de mover a corpus/cases/."
+}

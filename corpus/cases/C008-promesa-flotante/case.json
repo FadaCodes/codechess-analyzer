@@ -1,0 +1,25 @@
+{
+  "id": "C008",
+  "title": "Promesa sin await ni manejo de error",
+  "source": { "type": "synthetic" },
+  "split": "test",
+  "commitMessage": "feat(signup): enviar email de bienvenida",
+  "context": "Node 22. sendWelcomeEmail devuelve Promise<void> y rechaza si el proveedor SMTP falla. No hay handler global de unhandledRejection.",
+  "ambiguous": false,
+  "expected": {
+    "move": { "classification": "mistake", "natures": ["feature"] },
+    "plies": [
+      {
+        "file": "src/signup.handler.ts",
+        "symbol": "signup",
+        "classification": "mistake",
+        "natures": ["feature"],
+        "expectedRules": ["ROB-FLOAT-001"],
+        "forbiddenRules": [],
+        "bestMove": "Si el envío no debe bloquear la respuesta: `void sendWelcomeEmail(user.email).catch(err => logger.warn(...))`, o encolarlo en un job.",
+        "rationale": "En Node ≥15 un rechazo no manejado termina el proceso: un fallo SMTP tumba el servidor. La regla da Dudoso; se espera que la IA lo suba a Error."
+      }
+    ]
+  },
+  "reviewed": false
+}

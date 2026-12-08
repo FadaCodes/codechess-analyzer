@@ -1,0 +1,54 @@
+{
+  "id": "C021",
+  "title": "fix(client): support custom buildSearchParams and filter undefined query in $ws() (#5256)",
+  "source": {
+    "type": "repo",
+    "repo": "https://github.com/honojs/hono",
+    "commit": "1096d66e03a3fd16a5cc5f912c2d5e8fd6d990b0",
+    "license": "MIT"
+  },
+  "split": "test",
+  "commitMessage": "fix(client): support custom buildSearchParams and filter undefined query in $ws() (#5256)\n\n* fix(client): support custom buildSearchParams and filter undefined query in ()\n\n* test(client): restore default buildSearchParams  test",
+  "context": "",
+  "ambiguous": false,
+  "expected": {
+    "move": {
+      "classification": "PENDIENTE",
+      "natures": []
+    },
+    "plies": [
+      {
+        "file": "src/client/client.test.ts",
+        "symbol": "describe(Custom buildSearchParams)",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      },
+      {
+        "file": "src/client/client.test.ts",
+        "symbol": "describe(Custom buildSearchParams).webSocket",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      },
+      {
+        "file": "src/client/client.ts",
+        "symbol": "hc",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      }
+    ]
+  },
+  "reviewed": false,
+  "notes": "Candidato extraído automáticamente (hallazgos negativos: TYPE-ANY-001; commit fix:; señales positivas: PROPH-TEST-001). Etiquetar antes de mover a corpus/cases/."
+}

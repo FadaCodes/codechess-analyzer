@@ -1,0 +1,53 @@
+# Publica en npm al subir un tag vX.Y.Z (o vX.Y.Z-alpha.N).
+# Usa "trusted publishing" (OIDC): no necesita tokens de npm guardados en GitHub.
+# Requisitos previos, una sola vez (ver RELEASING.md):
+#   1. La primera versión se publica a mano: trusted publishing solo se configura en
+#      un paquete que ya existe en npm.
+#   2. En npmjs.com → paquete codechess → Settings → Trusted publishing → GitHub
+#      Actions, con este repositorio, el archivo "release.yml" y el entorno "npm-release".
+#   3. En GitHub → Settings → Environments, crear "npm-release" con aprobación manual.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    # La publicación espera la aprobación manual configurada en este entorno.
+    environment: npm-release
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          # Historial completo para comprobar que el tag apunta a un commit de main.
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - name: npm con soporte de trusted publishing (≥ 11.5.1), versión fija
+        run: npm install -g npm@11.21.3 && npm --version
+      - run: npm ci
+      - name: El tag coincide con la versión de package.json
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          test "v$VERSION" = "$GITHUB_REF_NAME" || { echo "El tag $GITHUB_REF_NAME no coincide con la versión $VERSION"; exit 1; }
+      - name: El tag apunta a un commit de main
+        run: |
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/main || { echo "El tag $GITHUB_REF_NAME no está en main"; exit 1; }
+      - name: Publicar (prerelease → next, estable → latest)
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          if npm view "codechess@$VERSION" version >/dev/null 2>&1; then
+            echo "codechess@$VERSION ya está publicado; no hay nada que hacer."
+            exit 0
+          fi
+          if [[ "$VERSION" == *-* ]]; then TAG=next; else TAG=latest; fi
+          npm publish --tag "$TAG"

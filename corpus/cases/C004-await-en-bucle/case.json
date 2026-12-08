@@ -1,0 +1,26 @@
+{
+  "id": "C004",
+  "title": "Peticiones HTTP secuenciales dentro de un bucle",
+  "source": { "type": "synthetic" },
+  "split": "calibration",
+  "commitMessage": "feat(users): sincronizar perfiles en lote",
+  "context": "Se llama con listas de 50 a 500 ids. El servicio de perfiles tolera 10 peticiones concurrentes. El orden de resultados no importa.",
+  "ambiguous": false,
+  "expected": {
+    "move": { "classification": "dubious", "natures": ["feature"] },
+    "plies": [
+      {
+        "file": "src/user.sync.ts",
+        "symbol": "syncProfiles",
+        "classification": "dubious",
+        "natures": ["feature"],
+        "expectedRules": ["PERF-AWAIT-001"],
+        "forbiddenRules": ["ROB-FLOAT-001"],
+        "bestMove": "Procesar con concurrencia limitada (p. ej. p-limit con 10) en lugar de secuencial; Promise.all sin límite saturaría el servicio.",
+        "rationale": "Con 500 ids la latencia es 500× la de una petición. No es un bug, pero es una decisión discutible dado el contexto."
+      }
+    ]
+  },
+  "reviewed": false,
+  "notes": "Basado en el ejemplo de PERF-ASYNC-001 de la propuesta inicial del proyecto."
+}

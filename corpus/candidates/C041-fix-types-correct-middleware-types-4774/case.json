@@ -1,0 +1,54 @@
+{
+  "id": "C041",
+  "title": "fix(types): correct middleware types (#4774)",
+  "source": {
+    "type": "repo",
+    "repo": "https://github.com/honojs/hono",
+    "commit": "0f505f4d0f732659b35396710445cabfc2315cb3",
+    "license": "MIT"
+  },
+  "split": "test",
+  "commitMessage": "fix(types): correct middleware types (#4774)\n\n* types: add failing test for c.req.valid() in non-last handlers\n\n* types: fix c.req.valid() not callable in non-last handlers",
+  "context": "",
+  "ambiguous": false,
+  "expected": {
+    "move": {
+      "classification": "PENDIENTE",
+      "natures": []
+    },
+    "plies": [
+      {
+        "file": "src/types.test.ts",
+        "symbol": "<líneas 1995-1995>",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      },
+      {
+        "file": "src/types.test.ts",
+        "symbol": "describe(c.req.valid() in non-last handler after validator middleware - test only types)",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      },
+      {
+        "file": "src/types.ts",
+        "symbol": "HandlerInterface",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      }
+    ]
+  },
+  "reviewed": false,
+  "notes": "Candidato extraído automáticamente (commit fix:; señales positivas: REF-TYPES-001). Etiquetar antes de mover a corpus/cases/."
+}

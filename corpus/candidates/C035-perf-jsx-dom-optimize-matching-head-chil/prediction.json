@@ -1,0 +1,37 @@
+{
+  "aviso": "Predicción de CodeChess. No la mires antes de etiquetar el caso: sesgaría la etiqueta.",
+  "move": {
+    "classification": "good",
+    "natures": [
+      "prophylactic"
+    ]
+  },
+  "plies": [
+    {
+      "file": "src/jsx/dom/index.test.tsx",
+      "symbol": "describe(DOM)",
+      "classification": "neutral",
+      "natures": [
+        "prophylactic",
+        "refactoring"
+      ],
+      "loss": 5.7,
+      "rules": [
+        "TYPE-ANY-001"
+      ]
+    },
+    {
+      "file": "src/jsx/dom/render.ts",
+      "symbol": "build",
+      "classification": "good",
+      "natures": [
+        "prophylactic",
+        "refactoring"
+      ],
+      "loss": 0,
+      "rules": [
+        "PROPH-TEST-001"
+      ]
+    }
+  ]
+}

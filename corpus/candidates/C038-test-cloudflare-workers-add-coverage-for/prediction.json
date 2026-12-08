@@ -1,0 +1,54 @@
+{
+  "aviso": "Predicción de CodeChess. No la mires antes de etiquetar el caso: sesgaría la etiqueta.",
+  "move": {
+    "classification": "neutral",
+    "natures": [
+      "prophylactic"
+    ]
+  },
+  "plies": [
+    {
+      "file": "src/adapter/cloudflare-workers/websocket.test.ts",
+      "symbol": "describe(upgradeWebSocket middleware)",
+      "classification": "neutral",
+      "natures": [
+        "prophylactic"
+      ],
+      "loss": 5.7,
+      "rules": [
+        "TYPE-ANY-001",
+        "TYPE-ANY-001"
+      ]
+    },
+    {
+      "file": "src/adapter/cloudflare-workers/websocket.test.ts",
+      "symbol": "describe(upgradeWebSocket middleware).onClose",
+      "classification": "neutral",
+      "natures": [
+        "prophylactic"
+      ],
+      "loss": 0,
+      "rules": []
+    },
+    {
+      "file": "src/adapter/cloudflare-workers/websocket.test.ts",
+      "symbol": "describe(upgradeWebSocket middleware).onError",
+      "classification": "neutral",
+      "natures": [
+        "prophylactic"
+      ],
+      "loss": 0,
+      "rules": []
+    },
+    {
+      "file": "src/adapter/cloudflare-workers/websocket.test.ts",
+      "symbol": "describe(upgradeWebSocket middleware).onMessage",
+      "classification": "neutral",
+      "natures": [
+        "prophylactic"
+      ],
+      "loss": 0,
+      "rules": []
+    }
+  ]
+}

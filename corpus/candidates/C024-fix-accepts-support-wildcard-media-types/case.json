@@ -1,0 +1,64 @@
+{
+  "id": "C024",
+  "title": "fix(accepts): support wildcard media types and specificity ordering in defaultMatch (#5255)",
+  "source": {
+    "type": "repo",
+    "repo": "https://github.com/honojs/hono",
+    "commit": "28a9c128912de19f3fb28b00ae289c9b93f6f392",
+    "license": "MIT"
+  },
+  "split": "test",
+  "commitMessage": "fix(accepts): support wildcard media types and specificity ordering in defaultMatch (#5255)\n\n* fix(accepts): support wildcard media types and specificity ordering in defaultMatch\n\n* fix(accepts): support single asterisk wildcard * alongside */* and type/*\n\n* test(accepts): add test for subtype wildcard specificity ordering\n\n* fix(accepts): keep `*/*` falling through to default support\n\n---------\n\nCo-authored-by: Yusuke Wada",
+  "context": "",
+  "ambiguous": false,
+  "expected": {
+    "move": {
+      "classification": "PENDIENTE",
+      "natures": []
+    },
+    "plies": [
+      {
+        "file": "src/helper/accepts/accepts.test.ts",
+        "symbol": "describe(accepts)",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      },
+      {
+        "file": "src/helper/accepts/accepts.ts",
+        "symbol": "matchType",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      },
+      {
+        "file": "src/helper/accepts/accepts.ts",
+        "symbol": "getSpecificity",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      },
+      {
+        "file": "src/helper/accepts/accepts.ts",
+        "symbol": "defaultMatch",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      }
+    ]
+  },
+  "reviewed": false,
+  "notes": "Candidato extraído automáticamente (hallazgos negativos: TYPE-ANY-001; commit fix:; señales positivas: PROPH-TEST-001). Etiquetar antes de mover a corpus/cases/."
+}

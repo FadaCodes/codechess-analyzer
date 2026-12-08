@@ -1,0 +1,84 @@
+{
+  "id": "C015",
+  "title": "Merge commit from fork",
+  "source": {
+    "type": "repo",
+    "repo": "https://github.com/honojs/hono",
+    "commit": "db05b96d7a4de569ba9e965052b0593663b164fc",
+    "license": "MIT"
+  },
+  "split": "calibration",
+  "commitMessage": "Merge commit from fork",
+  "context": "",
+  "ambiguous": false,
+  "expected": {
+    "move": {
+      "classification": "PENDIENTE",
+      "natures": []
+    },
+    "plies": [
+      {
+        "file": "src/middleware/body-limit/index.test.ts",
+        "symbol": "describe(Body Limit Middleware)",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      },
+      {
+        "file": "src/middleware/body-limit/index.test.ts",
+        "symbol": "describe(Body Limit Middleware).start",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      },
+      {
+        "file": "src/middleware/body-limit/index.ts",
+        "symbol": "bodyLimit",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      },
+      {
+        "file": "src/middleware/body-limit/index.ts",
+        "symbol": "BodyLimitError",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      },
+      {
+        "file": "src/middleware/body-limit/index.ts",
+        "symbol": "BodyLimitError.constructor",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      },
+      {
+        "file": "src/middleware/body-limit/index.ts",
+        "symbol": "bodyLimit.start",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      }
+    ]
+  },
+  "reviewed": false,
+  "notes": "Candidato extraído automáticamente (hallazgos negativos: ROB-CATCH-001, PERF-AWAIT-001; corrige un problema previo; señales positivas: PROPH-TEST-001). Etiquetar antes de mover a corpus/cases/."
+}

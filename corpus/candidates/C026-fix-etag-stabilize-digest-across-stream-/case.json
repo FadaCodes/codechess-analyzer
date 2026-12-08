@@ -1,0 +1,64 @@
+{
+  "id": "C026",
+  "title": "fix(etag): stabilize digest across stream chunks (#5205)",
+  "source": {
+    "type": "repo",
+    "repo": "https://github.com/honojs/hono",
+    "commit": "26de73133b8552f56ba72e025ecd82b08900d796",
+    "license": "MIT"
+  },
+  "split": "calibration",
+  "commitMessage": "fix(etag): stabilize digest across stream chunks (#5205)\n\n* fix(etag): stabilize digest across stream chunks\n\n* perf(etag): optimize fixed-size digest chunks",
+  "context": "",
+  "ambiguous": false,
+  "expected": {
+    "move": {
+      "classification": "PENDIENTE",
+      "natures": []
+    },
+    "plies": [
+      {
+        "file": "src/middleware/etag/digest.ts",
+        "symbol": "CHUNK_SIZE",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      },
+      {
+        "file": "src/middleware/etag/digest.ts",
+        "symbol": "generateDigest",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      },
+      {
+        "file": "src/middleware/etag/index.test.ts",
+        "symbol": "describe(Etag Middleware)",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      },
+      {
+        "file": "src/middleware/etag/index.test.ts",
+        "symbol": "describe(Etag Middleware).start",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      }
+    ]
+  },
+  "reviewed": false,
+  "notes": "Candidato extraído automáticamente (hallazgos negativos: PERF-AWAIT-001; commit fix:). Etiquetar antes de mover a corpus/cases/."
+}

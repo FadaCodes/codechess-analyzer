@@ -1,0 +1,64 @@
+{
+  "id": "C027",
+  "title": "fix(accepts, language): skip accept entries with quality 0 when matching (#5311)",
+  "source": {
+    "type": "repo",
+    "repo": "https://github.com/honojs/hono",
+    "commit": "f147de5ea1eeadd4b4851ab075999673e140a303",
+    "license": "MIT"
+  },
+  "split": "test",
+  "commitMessage": "fix(accepts, language): skip accept entries with quality 0 when matching (#5311)\n\n* fix(accepts, language): skip accept entries with quality 0 when matching\n\nA quality value of 0 marks a range as explicitly not acceptable\n(RFC 9110 §12.5.1/§12.5.4), but accepts()'s defaultMatch and the\nlanguage detector's header detection still matched such entries,\ne.g. Accept: application/json;q=0 was served application/json.\nThe compress middleware already applies this rule; align the other\ntwo consumers with it.\n\n* test(accepts): add test for subtype wildcard rejected with q=0\n\n* test(language): continue to next detector after zero-quality language",
+  "context": "",
+  "ambiguous": false,
+  "expected": {
+    "move": {
+      "classification": "PENDIENTE",
+      "natures": []
+    },
+    "plies": [
+      {
+        "file": "src/helper/accepts/accepts.test.ts",
+        "symbol": "describe(accepts)",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      },
+      {
+        "file": "src/helper/accepts/accepts.ts",
+        "symbol": "defaultMatch",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      },
+      {
+        "file": "src/middleware/language/index.test.ts",
+        "symbol": "describe(languageDetector)",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      },
+      {
+        "file": "src/middleware/language/language.ts",
+        "symbol": "detectFromHeader",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      }
+    ]
+  },
+  "reviewed": false,
+  "notes": "Candidato extraído automáticamente (hallazgos negativos: TYPE-ANY-001; commit fix:; señales positivas: PROPH-TEST-001). Etiquetar antes de mover a corpus/cases/."
+}

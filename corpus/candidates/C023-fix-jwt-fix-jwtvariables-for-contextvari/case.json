@@ -1,0 +1,64 @@
+{
+  "id": "C023",
+  "title": "fix(jwt): fix `JwtVariables` for `ContextVariableMap` (#4764)",
+  "source": {
+    "type": "repo",
+    "repo": "https://github.com/honojs/hono",
+    "commit": "b1df30439afcaac8205790ecad272f49caf0fa7e",
+    "license": "MIT"
+  },
+  "split": "calibration",
+  "commitMessage": "fix(jwt): fix `JwtVariables` for `ContextVariableMap` (#4764)",
+  "context": "",
+  "ambiguous": false,
+  "expected": {
+    "move": {
+      "classification": "PENDIENTE",
+      "natures": []
+    },
+    "plies": [
+      {
+        "file": "src/middleware/jwt/index.test.ts",
+        "symbol": "imports",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      },
+      {
+        "file": "src/middleware/jwt/index.test.ts",
+        "symbol": "describe(JWT)",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      },
+      {
+        "file": "src/middleware/jwt/index.test.ts",
+        "symbol": "describe(JWT).User",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      },
+      {
+        "file": "src/middleware/jwt/index.ts",
+        "symbol": "'../..'.ContextVariableMap",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      }
+    ]
+  },
+  "reviewed": false,
+  "notes": "Candidato extraído automáticamente (hallazgos negativos: TYPE-ANY-001; commit fix:). Etiquetar antes de mover a corpus/cases/."
+}

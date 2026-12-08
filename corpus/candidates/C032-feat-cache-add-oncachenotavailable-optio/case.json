@@ -1,0 +1,44 @@
+{
+  "id": "C032",
+  "title": "feat(cache): add `onCacheNotAvailable` option (#4876)",
+  "source": {
+    "type": "repo",
+    "repo": "https://github.com/honojs/hono",
+    "commit": "faa6c46a1aa3a8b792b29e20fc93bcd6d2a4d720",
+    "license": "MIT"
+  },
+  "split": "calibration",
+  "commitMessage": "feat(cache): add `onCacheNotAvailable` option (#4876)",
+  "context": "",
+  "ambiguous": false,
+  "expected": {
+    "move": {
+      "classification": "PENDIENTE",
+      "natures": []
+    },
+    "plies": [
+      {
+        "file": "src/middleware/cache/index.test.ts",
+        "symbol": "describe(Cache Middleware)",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      },
+      {
+        "file": "src/middleware/cache/index.ts",
+        "symbol": "cache",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      }
+    ]
+  },
+  "reviewed": false,
+  "notes": "Candidato extraído automáticamente (hallazgos negativos: DEBUG-001; señales positivas: PROPH-TEST-001). Etiquetar antes de mover a corpus/cases/."
+}

@@ -1,0 +1,44 @@
+{
+  "id": "C014",
+  "title": "fix(jwt): support single-line PEM keys (#4889)",
+  "source": {
+    "type": "repo",
+    "repo": "https://github.com/honojs/hono",
+    "commit": "18fe604c8cefc2628240651b1af219692e1918c1",
+    "license": "MIT"
+  },
+  "split": "test",
+  "commitMessage": "fix(jwt): support single-line PEM keys (#4889)\n\n* fix(jwt): support single-line PEM keys\n\n* test: remove useless tests for pem",
+  "context": "",
+  "ambiguous": false,
+  "expected": {
+    "move": {
+      "classification": "PENDIENTE",
+      "natures": []
+    },
+    "plies": [
+      {
+        "file": "src/utils/jwt/jws.ts",
+        "symbol": "pemToBinary",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      },
+      {
+        "file": "src/utils/jwt/jwt.test.ts",
+        "symbol": "describe(PEM parsing)",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      }
+    ]
+  },
+  "reviewed": false,
+  "notes": "Candidato extraído automáticamente (hallazgos negativos: SEC-SECRET-001; commit fix:). Etiquetar antes de mover a corpus/cases/. Se redactaron 3 clave(s) privada(s) de prueba (cuerpo reemplazado por X)."
+}

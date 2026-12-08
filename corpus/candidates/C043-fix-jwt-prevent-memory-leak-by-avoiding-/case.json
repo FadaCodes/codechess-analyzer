@@ -1,0 +1,54 @@
+{
+  "id": "C043",
+  "title": "fix(jwt): prevent memory leak by avoiding mutation of options object (#4759)",
+  "source": {
+    "type": "repo",
+    "repo": "https://github.com/honojs/hono",
+    "commit": "bda46ac1147eb16d3c4c6f7e9f89b9b22a953298",
+    "license": "MIT"
+  },
+  "split": "calibration",
+  "commitMessage": "fix(jwt): prevent memory leak by avoiding mutation of options object (#4759)\n\n* fix(jwt): avoid mutating keys in verifyWithJwks\n\n* ci: apply automated fixes\n\n* test(jwt): use HonoJsonWebKey for kid in JWKS test\n\n* refactor(jwt): simplify verifyWithJwks key merge\n\n* refactor(jwt): align verifyKeys guard with undefined state\n\n* refactor(jwt): shorten verifyKeys nullish assignment\n\n---------\n\nCo-authored-by: autofix-ci[bot]\n\nCo-authored-by: Taku Amano",
+  "context": "",
+  "ambiguous": false,
+  "expected": {
+    "move": {
+      "classification": "PENDIENTE",
+      "natures": []
+    },
+    "plies": [
+      {
+        "file": "src/utils/jwt/jwt.test.ts",
+        "symbol": "imports",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      },
+      {
+        "file": "src/utils/jwt/jwt.test.ts",
+        "symbol": "describe(verifyWithJwks key handling)",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      },
+      {
+        "file": "src/utils/jwt/jwt.ts",
+        "symbol": "verifyWithJwks",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      }
+    ]
+  },
+  "reviewed": false,
+  "notes": "Candidato extraído automáticamente (commit fix:; señales positivas: PROPH-TEST-001). Etiquetar antes de mover a corpus/cases/. Se redactaron 2 clave(s) privada(s) de prueba (cuerpo reemplazado por X)."
+}

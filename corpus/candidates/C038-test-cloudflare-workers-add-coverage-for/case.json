@@ -1,0 +1,64 @@
+{
+  "id": "C038",
+  "title": "test(cloudflare-workers): add coverage for onClose, onError, send, and close in cloudflare-workers websocket adapter (#5145)",
+  "source": {
+    "type": "repo",
+    "repo": "https://github.com/honojs/hono",
+    "commit": "a88c89dac6e230cbb5f1bf627522d4914b81dffd",
+    "license": "MIT"
+  },
+  "split": "calibration",
+  "commitMessage": "test(cloudflare-workers): add coverage for onClose, onError, send, and close in cloudflare-workers websocket adapter (#5145)",
+  "context": "",
+  "ambiguous": false,
+  "expected": {
+    "move": {
+      "classification": "PENDIENTE",
+      "natures": []
+    },
+    "plies": [
+      {
+        "file": "src/adapter/cloudflare-workers/websocket.test.ts",
+        "symbol": "describe(upgradeWebSocket middleware)",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      },
+      {
+        "file": "src/adapter/cloudflare-workers/websocket.test.ts",
+        "symbol": "describe(upgradeWebSocket middleware).onClose",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      },
+      {
+        "file": "src/adapter/cloudflare-workers/websocket.test.ts",
+        "symbol": "describe(upgradeWebSocket middleware).onError",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      },
+      {
+        "file": "src/adapter/cloudflare-workers/websocket.test.ts",
+        "symbol": "describe(upgradeWebSocket middleware).onMessage",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      }
+    ]
+  },
+  "reviewed": false,
+  "notes": "Candidato extraído automáticamente (hallazgos negativos: TYPE-ANY-001). Etiquetar antes de mover a corpus/cases/."
+}

@@ -1,0 +1,429 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "number",
+      "const": 1
+    },
+    "base": {
+      "type": "string"
+    },
+    "head": {
+      "type": "string"
+    },
+    "moves": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "sha": {
+            "type": "string",
+            "minLength": 1
+          },
+          "message": {
+            "type": "string"
+          },
+          "classification": {
+            "type": "string",
+            "enum": [
+              "excellent",
+              "good",
+              "neutral",
+              "dubious",
+              "mistake",
+              "blunder",
+              "unrated"
+            ]
+          },
+          "natures": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "feature",
+                "corrective",
+                "refactoring",
+                "prophylactic"
+              ]
+            }
+          },
+          "plies": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "filePath": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "symbol": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "symbolKind": {
+                  "type": "string",
+                  "enum": [
+                    "function",
+                    "method",
+                    "class",
+                    "property",
+                    "interface",
+                    "type",
+                    "enum",
+                    "variable",
+                    "statement",
+                    "hunk",
+                    "file-deleted"
+                  ]
+                },
+                "range": {
+                  "type": "object",
+                  "properties": {
+                    "startLine": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 9007199254740991
+                    },
+                    "endLine": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 9007199254740991
+                    }
+                  },
+                  "required": [
+                    "startLine",
+                    "endLine"
+                  ],
+                  "additionalProperties": false
+                },
+                "addedLines": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "removedLines": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "classification": {
+                  "type": "string",
+                  "enum": [
+                    "excellent",
+                    "good",
+                    "neutral",
+                    "dubious",
+                    "mistake",
+                    "blunder",
+                    "unrated"
+                  ]
+                },
+                "natures": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "feature",
+                      "corrective",
+                      "refactoring",
+                      "prophylactic"
+                    ]
+                  }
+                },
+                "loss": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "findings": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "ruleId": {
+                        "type": "string"
+                      },
+                      "provider": {
+                        "type": "string",
+                        "enum": [
+                          "static",
+                          "ai"
+                        ]
+                      },
+                      "kind": {
+                        "type": "string",
+                        "enum": [
+                          "negative",
+                          "positive"
+                        ]
+                      },
+                      "filePath": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "range": {
+                        "type": "object",
+                        "properties": {
+                          "startLine": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9007199254740991
+                          },
+                          "endLine": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 9007199254740991
+                          }
+                        },
+                        "required": [
+                          "startLine",
+                          "endLine"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "severity": {
+                        "type": "string",
+                        "enum": [
+                          "info",
+                          "low",
+                          "medium",
+                          "high",
+                          "critical"
+                        ]
+                      },
+                      "confidence": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "impact": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "confirmed": {
+                        "type": "boolean"
+                      },
+                      "evidence": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "explanation": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "suggestion": {
+                        "type": "string"
+                      },
+                      "fix": {
+                        "type": "object",
+                        "properties": {
+                          "description": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "edits": {
+                            "minItems": 1,
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "line": {
+                                  "type": "integer",
+                                  "minimum": 1,
+                                  "maximum": 9007199254740991
+                                },
+                                "text": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "line",
+                                "text"
+                              ],
+                              "additionalProperties": false
+                            }
+                          }
+                        },
+                        "required": [
+                          "description",
+                          "edits"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "provider",
+                      "kind",
+                      "filePath",
+                      "range",
+                      "severity",
+                      "confidence",
+                      "impact",
+                      "confirmed",
+                      "evidence",
+                      "explanation"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "bestMove": {
+                  "type": "object",
+                  "properties": {
+                    "description": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "code": {
+                      "type": "string"
+                    },
+                    "gap": {
+                      "type": "string",
+                      "enum": [
+                        "none",
+                        "minor",
+                        "significant",
+                        "severe"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "description",
+                    "gap"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "id",
+                "filePath",
+                "symbol",
+                "symbolKind",
+                "range",
+                "addedLines",
+                "removedLines",
+                "classification",
+                "natures",
+                "loss",
+                "findings"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "partial": {
+            "type": "boolean"
+          },
+          "suppressions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "ruleId": {
+                  "type": "string"
+                },
+                "filePath": {
+                  "type": "string"
+                },
+                "line": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9007199254740991
+                },
+                "reason": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "ruleId",
+                "filePath",
+                "line",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "sha",
+          "message",
+          "classification",
+          "natures",
+          "plies",
+          "partial",
+          "suppressions"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "accuracy": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "keyMoments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "moveSha": {
+            "type": "string"
+          },
+          "plyId": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string",
+            "enum": [
+              "biggest-loss",
+              "best-move"
+            ]
+          }
+        },
+        "required": [
+          "moveSha",
+          "plyId",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "verdict": {
+      "type": "string",
+      "enum": [
+        "allow",
+        "warn",
+        "block"
+      ]
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "base",
+    "head",
+    "moves",
+    "accuracy",
+    "keyMoments",
+    "verdict"
+  ],
+  "additionalProperties": false
+}

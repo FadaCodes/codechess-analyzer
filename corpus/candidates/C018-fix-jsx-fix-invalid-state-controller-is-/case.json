@@ -1,0 +1,64 @@
+{
+  "id": "C018",
+  "title": "fix(jsx): Fix \"Invalid state: Controller is already closed\" (#4770)",
+  "source": {
+    "type": "repo",
+    "repo": "https://github.com/honojs/hono",
+    "commit": "b8cff189051d408c8c4cf57d24ca82ec8712e73d",
+    "license": "MIT"
+  },
+  "split": "calibration",
+  "commitMessage": "fix(jsx): Fix \"Invalid state: Controller is already closed\" (#4770)\n\n* Add failing test cases for Invalid state: Controller is already closed\n\n* Fix the crashes\n\n* refactored\n\nCo-authored-by: Taku Amano\n\n---------\n\nCo-authored-by: Yusuke Wada\nCo-authored-by: Taku Amano",
+  "context": "",
+  "ambiguous": false,
+  "expected": {
+    "move": {
+      "classification": "PENDIENTE",
+      "natures": []
+    },
+    "plies": [
+      {
+        "file": "src/jsx/streaming.test.tsx",
+        "symbol": "describe(Streaming)",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      },
+      {
+        "file": "src/jsx/streaming.ts",
+        "symbol": "renderToReadableStream",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      },
+      {
+        "file": "src/jsx/streaming.ts",
+        "symbol": "renderToReadableStream.start",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      },
+      {
+        "file": "src/jsx/streaming.ts",
+        "symbol": "renderToReadableStream.cancel",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      }
+    ]
+  },
+  "reviewed": false,
+  "notes": "Candidato extraído automáticamente (hallazgos negativos: TYPE-ANY-001; commit fix:; señales positivas: PROPH-TEST-001). Etiquetar antes de mover a corpus/cases/."
+}

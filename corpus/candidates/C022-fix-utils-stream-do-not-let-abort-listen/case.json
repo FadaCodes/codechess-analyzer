@@ -1,0 +1,44 @@
+{
+  "id": "C022",
+  "title": "fix(utils/stream): do not let abort listeners crash abort() (#5274)",
+  "source": {
+    "type": "repo",
+    "repo": "https://github.com/honojs/hono",
+    "commit": "5e5b83d6ed963a2bc7d8384002e1c953648253b1",
+    "license": "MIT"
+  },
+  "split": "calibration",
+  "commitMessage": "fix(utils/stream): do not let abort listeners crash abort() (#5274)\n\n* fix(utils/stream): do not let abort listeners crash abort()\n\nStreamingApi.abort() invoked every subscriber bare. onAbort accepts\nasync listeners, and the first built-in subscriber is one, so a rejecting\nlistener became an unhandled rejection when a client disconnected\nmid-stream, and a listener throwing synchronously stopped the forEach,\nskipping the remaining listeners including the built-in reader cancel.\n\nErrors are now contained per listener, matching the policy write()\nalready applies on this class. Two tests: a throwing listener must not\nprevent later listeners from running, and a rejecting async listener\nmust not produce an unhandled rejection.\n\n* refactor(utils/stream): normalize abort listener results via Promise.resolve\n\n---------\n\nCo-authored-by: Tushar Pagar",
+  "context": "",
+  "ambiguous": false,
+  "expected": {
+    "move": {
+      "classification": "PENDIENTE",
+      "natures": []
+    },
+    "plies": [
+      {
+        "file": "src/utils/stream.test.ts",
+        "symbol": "describe(StreamingApi)",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      },
+      {
+        "file": "src/utils/stream.ts",
+        "symbol": "StreamingApi.abort",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      }
+    ]
+  },
+  "reviewed": false,
+  "notes": "Candidato extraído automáticamente (hallazgos negativos: ROB-CATCH-001; commit fix:; señales positivas: PROPH-TEST-001). Etiquetar antes de mover a corpus/cases/."
+}

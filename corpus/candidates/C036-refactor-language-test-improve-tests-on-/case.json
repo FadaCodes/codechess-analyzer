@@ -1,0 +1,84 @@
+{
+  "id": "C036",
+  "title": "refactor(language): Test/improve tests on languages middleware (#4980)",
+  "source": {
+    "type": "repo",
+    "repo": "https://github.com/honojs/hono",
+    "commit": "8e2cccc2fb3899519e43c774d0626cebaf79fe5a",
+    "license": "MIT"
+  },
+  "split": "calibration",
+  "commitMessage": "refactor(language): Test/improve tests on languages middleware (#4980)\n\n* test(language): add some tests on the language-middleware\n\n* feat: remove unreachable code\n- detectFromQuery: c.req.query shouldn't throw and normalizeLanguage already has a try/catch that return undefined\n- detectFromCookie: getCookie shoundn't throw and normalizeLanguage already has a try/catch that return undefined\n\n* feat: remove unreachable code\n\n- language detector: remove redundant guards and fallback catches handled by detector validation and normalizeLanguage\n\n* feat: remove unreachable code\n- detectLanguage: detector shouldn't be undefined because options are validated before detection\n\n* feat: remove unreachable code\n- languageDetector: detectLanguage shouldn't throw because detector errors are already handled internally",
+  "context": "",
+  "ambiguous": false,
+  "expected": {
+    "move": {
+      "classification": "PENDIENTE",
+      "natures": []
+    },
+    "plies": [
+      {
+        "file": "src/middleware/language/index.test.ts",
+        "symbol": "describe(languageDetector)",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      },
+      {
+        "file": "src/middleware/language/language.ts",
+        "symbol": "detectFromQuery",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      },
+      {
+        "file": "src/middleware/language/language.ts",
+        "symbol": "detectFromCookie",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      },
+      {
+        "file": "src/middleware/language/language.ts",
+        "symbol": "detectFromPath",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      },
+      {
+        "file": "src/middleware/language/language.ts",
+        "symbol": "detectLanguage",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      },
+      {
+        "file": "src/middleware/language/language.ts",
+        "symbol": "languageDetector",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      }
+    ]
+  },
+  "reviewed": false,
+  "notes": "Candidato extraído automáticamente (hallazgos negativos: TYPE-ANY-001). Etiquetar antes de mover a corpus/cases/."
+}

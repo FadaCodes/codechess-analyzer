@@ -1,0 +1,54 @@
+{
+  "id": "C017",
+  "title": "fix(types): allow symbol keys in Context<any> get and set fallbacks (#5300)",
+  "source": {
+    "type": "repo",
+    "repo": "https://github.com/honojs/hono",
+    "commit": "e2740d5a1bd0b4254e517e3af8b60789284bc7bd",
+    "license": "MIT"
+  },
+  "split": "test",
+  "commitMessage": "fix(types): allow symbol keys in Context<any> get and set fallbacks (#5300)\n\n* fix(types): allow symbol keys in Context<any> get and set fallbacks\n\nFixes #5298\n\nSigned-off-by: Liang Xu\n\n* refactor(types): use PropertyKey for untyped Context get/set fallbacks\n\nSigned-off-by: Liang Xu\n\n* ci: apply automated fixes\n\n---------\n\nSigned-off-by: Liang Xu\nCo-authored-by: Liang Xu\nCo-authored-by: autofix-ci[bot]",
+  "context": "",
+  "ambiguous": false,
+  "expected": {
+    "move": {
+      "classification": "PENDIENTE",
+      "natures": []
+    },
+    "plies": [
+      {
+        "file": "src/context.test.ts",
+        "symbol": "describe(Context)",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      },
+      {
+        "file": "src/context.ts",
+        "symbol": "Context.set",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      },
+      {
+        "file": "src/context.ts",
+        "symbol": "Context.get",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      }
+    ]
+  },
+  "reviewed": false,
+  "notes": "Candidato extraído automáticamente (hallazgos negativos: TYPE-ANY-001; commit fix:; señales positivas: PROPH-TEST-001). Etiquetar antes de mover a corpus/cases/."
+}

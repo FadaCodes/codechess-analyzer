@@ -1,0 +1,84 @@
+{
+  "id": "C033",
+  "title": "feat(middleware): add method-not-allowed middleware (#5132)",
+  "source": {
+    "type": "repo",
+    "repo": "https://github.com/honojs/hono",
+    "commit": "1f707c56378a4497bc0a6a44fef5f5a8517fdf6b",
+    "license": "MIT"
+  },
+  "split": "calibration",
+  "commitMessage": "feat(middleware): add method-not-allowed middleware (#5132)\n\n* feat(middleware): add method-not-allowed\n\n* test(middleware): cover method-not-allowed\n\n* chore(exports): expose method-not-allowed\n\nResolve #4633",
+  "context": "",
+  "ambiguous": false,
+  "expected": {
+    "move": {
+      "classification": "PENDIENTE",
+      "natures": []
+    },
+    "plies": [
+      {
+        "file": "src/middleware/method-not-allowed/index.test.ts",
+        "symbol": "imports",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      },
+      {
+        "file": "src/middleware/method-not-allowed/index.test.ts",
+        "symbol": "describe(Method Not Allowed Middleware)",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      },
+      {
+        "file": "src/middleware/method-not-allowed/index.ts",
+        "symbol": "imports",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      },
+      {
+        "file": "src/middleware/method-not-allowed/index.ts",
+        "symbol": "MethodNotAllowedHandler",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      },
+      {
+        "file": "src/middleware/method-not-allowed/index.ts",
+        "symbol": "MethodNotAllowedOptions",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      },
+      {
+        "file": "src/middleware/method-not-allowed/index.ts",
+        "symbol": "methodNotAllowed",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      }
+    ]
+  },
+  "reviewed": false,
+  "notes": "Candidato extraído automáticamente (hallazgos negativos: TYPE-ANY-001; señales positivas: PROPH-TEST-001). Etiquetar antes de mover a corpus/cases/."
+}

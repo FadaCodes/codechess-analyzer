@@ -1,0 +1,26 @@
+{
+  "id": "C001",
+  "title": "Validación preventiva de email antes de persistir",
+  "source": { "type": "synthetic" },
+  "split": "calibration",
+  "commitMessage": "feat(user): validar email antes de crear usuario",
+  "context": "No existe otra validación de email en la capa de controlador.",
+  "ambiguous": false,
+  "expected": {
+    "move": { "classification": "good", "natures": ["prophylactic"] },
+    "plies": [
+      {
+        "file": "src/user.service.ts",
+        "symbol": "createUser",
+        "classification": "good",
+        "natures": ["prophylactic"],
+        "expectedRules": ["PROPH-GUARD-001"],
+        "forbiddenRules": ["*negative"],
+        "bestMove": "Validar también el formato del email (no solo vacío) y usar un error de dominio tipado en lugar de Error genérico.",
+        "rationale": "Evita registros con email vacío. Es buena, no excelente: no valida formato y el Error genérico dificulta mapearlo a un 400."
+      }
+    ]
+  },
+  "reviewed": false,
+  "notes": "Basado en un ejemplo de la propuesta inicial del proyecto."
+}
