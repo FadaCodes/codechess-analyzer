@@ -1,0 +1,24 @@
+{
+  "id": "C011",
+  "title": "Test nuevo con .only olvidado",
+  "source": { "type": "synthetic" },
+  "split": "test",
+  "commitMessage": "test(cart): carrito vacío",
+  "ambiguous": false,
+  "expected": {
+    "move": { "classification": "mistake", "natures": ["prophylactic"] },
+    "plies": [
+      {
+        "file": "test/cart.test.ts",
+        "symbol": "describe(total)",
+        "classification": "mistake",
+        "natures": ["prophylactic"],
+        "expectedRules": ["TEST-ONLY-001"],
+        "forbiddenRules": [],
+        "bestMove": "El mismo test sin `.only`.",
+        "rationale": "La intención es buena, pero `.only` desactiva el resto de tests de la suite en CI."
+      }
+    ]
+  },
+  "reviewed": false
+}

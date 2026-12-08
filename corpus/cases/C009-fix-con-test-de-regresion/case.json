@@ -1,0 +1,34 @@
+{
+  "id": "C009",
+  "title": "Corrección de NaN con test de regresión",
+  "source": { "type": "synthetic" },
+  "split": "test",
+  "commitMessage": "fix(amount): rechazar importes vacíos o inválidos (#142)",
+  "context": "El issue #142 reporta pedidos guardados con importe NaN cuando el campo llega vacío.",
+  "ambiguous": false,
+  "expected": {
+    "move": { "classification": "excellent", "natures": ["corrective", "prophylactic"] },
+    "plies": [
+      {
+        "file": "src/amount.ts",
+        "symbol": "parseAmount",
+        "classification": "excellent",
+        "natures": ["corrective", "prophylactic"],
+        "expectedRules": ["PROPH-TEST-001"],
+        "forbiddenRules": ["*negative"],
+        "bestMove": "= jugada realizada",
+        "rationale": "Corrige la causa (parseFloat aceptaba basura y vacío), usa Number para validación estricta y añade tests de los casos que provocaron el bug."
+      },
+      {
+        "file": "test/amount.test.ts",
+        "symbol": "describe(parseAmount)",
+        "classification": "good",
+        "natures": ["prophylactic"],
+        "forbiddenRules": ["*negative"],
+        "bestMove": "= jugada realizada",
+        "rationale": "Cubre el caso de regresión y un caso límite adicional."
+      }
+    ]
+  },
+  "reviewed": false
+}

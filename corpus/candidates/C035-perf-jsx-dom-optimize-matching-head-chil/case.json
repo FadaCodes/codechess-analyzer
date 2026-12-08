@@ -1,0 +1,44 @@
+{
+  "id": "C035",
+  "title": "perf(jsx/dom): optimize matching-head child lookup during reconciliation (#5329)",
+  "source": {
+    "type": "repo",
+    "repo": "https://github.com/honojs/hono",
+    "commit": "e8c8c21244f87da80aaa5ac5ab9c92f3faca2489",
+    "license": "MIT"
+  },
+  "split": "calibration",
+  "commitMessage": "perf(jsx/dom): optimize matching-head child lookup during reconciliation (#5329)\n\nFixes #5306\n\nSigned-off-by: Liang Xu\nCo-authored-by: Liang Xu",
+  "context": "",
+  "ambiguous": false,
+  "expected": {
+    "move": {
+      "classification": "PENDIENTE",
+      "natures": []
+    },
+    "plies": [
+      {
+        "file": "src/jsx/dom/index.test.tsx",
+        "symbol": "describe(DOM)",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      },
+      {
+        "file": "src/jsx/dom/render.ts",
+        "symbol": "build",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      }
+    ]
+  },
+  "reviewed": false,
+  "notes": "Candidato extraído automáticamente (hallazgos negativos: TYPE-ANY-001; señales positivas: PROPH-TEST-001). Etiquetar antes de mover a corpus/cases/."
+}

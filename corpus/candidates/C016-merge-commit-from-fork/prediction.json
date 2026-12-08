@@ -1,0 +1,54 @@
+{
+  "aviso": "Predicción de CodeChess. No la mires antes de etiquetar el caso: sesgaría la etiqueta.",
+  "move": {
+    "classification": "mistake",
+    "natures": [
+      "prophylactic",
+      "refactoring"
+    ]
+  },
+  "plies": [
+    {
+      "file": "src/middleware/jwk/index.test.ts",
+      "symbol": "describe(JWK)",
+      "classification": "mistake",
+      "natures": [
+        "prophylactic"
+      ],
+      "loss": 36,
+      "rules": [
+        "SEC-SECRET-002"
+      ]
+    },
+    {
+      "file": "src/middleware/jwk/jwk.ts",
+      "symbol": "jwk",
+      "classification": "neutral",
+      "natures": [
+        "refactoring"
+      ],
+      "loss": 0,
+      "rules": []
+    },
+    {
+      "file": "src/middleware/jwt/index.test.ts",
+      "symbol": "describe(JWT)",
+      "classification": "neutral",
+      "natures": [
+        "prophylactic"
+      ],
+      "loss": 0,
+      "rules": []
+    },
+    {
+      "file": "src/middleware/jwt/jwt.ts",
+      "symbol": "jwt",
+      "classification": "neutral",
+      "natures": [
+        "refactoring"
+      ],
+      "loss": 0,
+      "rules": []
+    }
+  ]
+}

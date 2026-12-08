@@ -1,0 +1,175 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "mode": {
+      "default": "advisory",
+      "type": "string",
+      "enum": [
+        "advisory",
+        "balanced"
+      ]
+    },
+    "include": {
+      "default": [
+        "**/*"
+      ],
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "exclude": {
+      "default": [
+        "**/node_modules/**",
+        "**/dist/**",
+        "**/build/**",
+        "**/coverage/**",
+        "**/vendor/**",
+        "**/__snapshots__/**",
+        "**/*.min.js",
+        "**/*.generated.*"
+      ],
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "rules": {
+      "default": {},
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "type": "string",
+            "const": "off"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "severity": {
+                "type": "string",
+                "enum": [
+                  "info",
+                  "low",
+                  "medium",
+                  "high",
+                  "critical"
+                ]
+              },
+              "blocking": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false
+          }
+        ]
+      }
+    },
+    "ai": {
+      "default": {},
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "default": false,
+          "type": "boolean"
+        },
+        "provider": {
+          "default": "ollama",
+          "type": "string",
+          "enum": [
+            "ollama"
+          ]
+        },
+        "model": {
+          "type": "string"
+        },
+        "maxInputTokens": {
+          "default": 30000,
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 200000
+        },
+        "exclude": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "ollama": {
+          "default": {},
+          "type": "object",
+          "properties": {
+            "host": {
+              "type": "string"
+            },
+            "numCtx": {
+              "default": 16384,
+              "type": "integer",
+              "minimum": 4096,
+              "maximum": 9007199254740991
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "report": {
+      "default": {},
+      "type": "object",
+      "properties": {
+        "format": {
+          "default": "pretty",
+          "type": "string",
+          "enum": [
+            "pretty",
+            "json",
+            "html"
+          ]
+        },
+        "language": {
+          "default": "es",
+          "type": "string",
+          "enum": [
+            "es"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "limits": {
+      "default": {},
+      "type": "object",
+      "properties": {
+        "maxMovesPerGame": {
+          "default": 50,
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "maxPliesPerMove": {
+          "default": 40,
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "maxChangedLinesPerMove": {
+          "default": 1500,
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

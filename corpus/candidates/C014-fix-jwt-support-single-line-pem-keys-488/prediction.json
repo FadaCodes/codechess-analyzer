@@ -1,0 +1,35 @@
+{
+  "aviso": "Predicción de CodeChess. No la mires antes de etiquetar el caso: sesgaría la etiqueta.",
+  "move": {
+    "classification": "blunder",
+    "natures": [
+      "corrective",
+      "prophylactic"
+    ]
+  },
+  "plies": [
+    {
+      "file": "src/utils/jwt/jws.ts",
+      "symbol": "pemToBinary",
+      "classification": "neutral",
+      "natures": [
+        "corrective"
+      ],
+      "loss": 0,
+      "rules": []
+    },
+    {
+      "file": "src/utils/jwt/jwt.test.ts",
+      "symbol": "describe(PEM parsing)",
+      "classification": "blunder",
+      "natures": [
+        "prophylactic",
+        "corrective"
+      ],
+      "loss": 95,
+      "rules": [
+        "SEC-SECRET-001"
+      ]
+    }
+  ]
+}

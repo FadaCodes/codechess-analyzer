@@ -1,0 +1,64 @@
+{
+  "id": "C030",
+  "title": "feat(basic-auth): add context key and callback options (#4645)",
+  "source": {
+    "type": "repo",
+    "repo": "https://github.com/honojs/hono",
+    "commit": "bf37828d6df56618bb90649c65c1c4deb2f9bcd6",
+    "license": "MIT"
+  },
+  "split": "calibration",
+  "commitMessage": "feat(basic-auth): add context key and callback options (#4645)\n\n* feat(basic-auth): add usernameContextKey and onAuthSuccess options\n\nAdd two new options to basicAuth middleware:\n- `usernameContextKey`: stores authenticated username in context\n  - `true`: uses default key 'basicAuthUsername'\n  - `string`: uses custom key name\n- `onAuthSuccess`: callback invoked after successful authentication\n\nThis allows route handlers to access the authenticated username without\nre-parsing the Authorization header.\n\n* test(basic-auth): add tests for usernameContextKey and onAuthSuccess\n\nAdd test cases for:\n- usernameContextKey with default key 'basicAuthUsername'\n- usernameContextKey with custom key\n- usernameContextKey not set (should not store username)\n- usernameContextKey with verifyUser mode\n- onAuthSuccess callback execution\n- onAuthSuccess async callback support\n- onAuthSuccess not called on failed auth\n- onAuthSuccess with verifyUser mode\n- Both options used together\n\n* remove `usernameContextKey`\n\n* remove unnecessary comments\n\n* remove unnecessary comments\n\n---------\n\nCo-authored-by: Yusuke Wada",
+  "context": "",
+  "ambiguous": false,
+  "expected": {
+    "move": {
+      "classification": "PENDIENTE",
+      "natures": []
+    },
+    "plies": [
+      {
+        "file": "src/middleware/basic-auth/index.test.ts",
+        "symbol": "describe(Basic Auth with onAuthSuccess)",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      },
+      {
+        "file": "src/middleware/basic-auth/index.test.ts",
+        "symbol": "describe(Basic Auth with onAuthSuccess).Env",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      },
+      {
+        "file": "src/middleware/basic-auth/index.ts",
+        "symbol": "BasicAuthOptions",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      },
+      {
+        "file": "src/middleware/basic-auth/index.ts",
+        "symbol": "basicAuth",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      }
+    ]
+  },
+  "reviewed": false,
+  "notes": "Candidato extraído automáticamente (hallazgos negativos: PERF-AWAIT-001; señales positivas: PROPH-TEST-001). Etiquetar antes de mover a corpus/cases/."
+}

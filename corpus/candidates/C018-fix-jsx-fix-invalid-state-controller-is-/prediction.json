@@ -1,0 +1,65 @@
+{
+  "aviso": "Predicción de CodeChess. No la mires antes de etiquetar el caso: sesgaría la etiqueta.",
+  "move": {
+    "classification": "good",
+    "natures": [
+      "corrective",
+      "prophylactic"
+    ]
+  },
+  "plies": [
+    {
+      "file": "src/jsx/streaming.test.tsx",
+      "symbol": "describe(Streaming)",
+      "classification": "neutral",
+      "natures": [
+        "prophylactic",
+        "corrective"
+      ],
+      "loss": 5.7,
+      "rules": [
+        "TYPE-ANY-001",
+        "TYPE-ANY-001"
+      ]
+    },
+    {
+      "file": "src/jsx/streaming.ts",
+      "symbol": "renderToReadableStream",
+      "classification": "good",
+      "natures": [
+        "corrective",
+        "prophylactic"
+      ],
+      "loss": 0,
+      "rules": [
+        "PROPH-TEST-001"
+      ]
+    },
+    {
+      "file": "src/jsx/streaming.ts",
+      "symbol": "renderToReadableStream.start",
+      "classification": "good",
+      "natures": [
+        "corrective",
+        "prophylactic"
+      ],
+      "loss": 0,
+      "rules": [
+        "PROPH-TEST-001"
+      ]
+    },
+    {
+      "file": "src/jsx/streaming.ts",
+      "symbol": "renderToReadableStream.cancel",
+      "classification": "good",
+      "natures": [
+        "corrective",
+        "prophylactic"
+      ],
+      "loss": 0,
+      "rules": [
+        "PROPH-TEST-001"
+      ]
+    }
+  ]
+}

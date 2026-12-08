@@ -1,0 +1,34 @@
+{
+  "id": "C034",
+  "title": "feat(types): Add exports field to ExecutionContext (#4719)",
+  "source": {
+    "type": "repo",
+    "repo": "https://github.com/honojs/hono",
+    "commit": "b85c1e032864322c581f4d04652d37ef59130eee",
+    "license": "MIT"
+  },
+  "split": "test",
+  "commitMessage": "feat(types): Add exports field to ExecutionContext (#4719)",
+  "context": "",
+  "ambiguous": false,
+  "expected": {
+    "move": {
+      "classification": "PENDIENTE",
+      "natures": []
+    },
+    "plies": [
+      {
+        "file": "src/context.ts",
+        "symbol": "ExecutionContext",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      }
+    ]
+  },
+  "reviewed": false,
+  "notes": "Candidato extraído automáticamente (hallazgos negativos: TYPE-ANY-001). Etiquetar antes de mover a corpus/cases/."
+}

@@ -1,0 +1,11 @@
+export * from "./core/schema.js";
+export * from "./core/evaluate.js";
+export { parseUnifiedDiff, type FileDiff, type Hunk, type FileStatus } from "./git/diff-parser.js";
+export { resolveGame, readFileAt, diffDirectories, GitError, type GameSpec, type RawGame, type RawMove } from "./git/repo.js";
+export { buildPlies, isAnalyzable, type RawPly, type FileChange } from "./plies/build-plies.js";
+export { collectPlies, movePlies, type CollectedMove, type CollectedFile, type SkippedFile } from "./plies/collect.js";
+export { analyzeGame, evaluateMove, buildGame, ruleRegistry, type AnalyzeOptions, type AnalysisResult } from "./analysis/analyze.js";
+export { runRules } from "./analysis/engine.js";
+export { BUILTIN_RULES, type RuleDefinition, type RuleContext, type RuleHit } from "./rules/index.js";
+export { evaluateCorpus, evaluateCase, type CaseResult, type CorpusMetrics } from "./eval/corpus.js";
+export { renderPretty } from "./report/pretty.js";

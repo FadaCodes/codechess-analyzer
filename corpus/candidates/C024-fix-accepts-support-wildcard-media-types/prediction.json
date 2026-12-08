@@ -1,0 +1,62 @@
+{
+  "aviso": "Predicción de CodeChess. No la mires antes de etiquetar el caso: sesgaría la etiqueta.",
+  "move": {
+    "classification": "good",
+    "natures": [
+      "corrective",
+      "prophylactic"
+    ]
+  },
+  "plies": [
+    {
+      "file": "src/helper/accepts/accepts.test.ts",
+      "symbol": "describe(accepts)",
+      "classification": "neutral",
+      "natures": [
+        "prophylactic",
+        "corrective"
+      ],
+      "loss": 5.7,
+      "rules": [
+        "TYPE-ANY-001",
+        "TYPE-ANY-001",
+        "TYPE-ANY-001",
+        "TYPE-ANY-001",
+        "TYPE-ANY-001"
+      ]
+    },
+    {
+      "file": "src/helper/accepts/accepts.ts",
+      "symbol": "matchType",
+      "classification": "neutral",
+      "natures": [
+        "corrective"
+      ],
+      "loss": 0,
+      "rules": []
+    },
+    {
+      "file": "src/helper/accepts/accepts.ts",
+      "symbol": "getSpecificity",
+      "classification": "neutral",
+      "natures": [
+        "corrective"
+      ],
+      "loss": 0,
+      "rules": []
+    },
+    {
+      "file": "src/helper/accepts/accepts.ts",
+      "symbol": "defaultMatch",
+      "classification": "good",
+      "natures": [
+        "corrective",
+        "prophylactic"
+      ],
+      "loss": 0,
+      "rules": [
+        "PROPH-TEST-001"
+      ]
+    }
+  ]
+}

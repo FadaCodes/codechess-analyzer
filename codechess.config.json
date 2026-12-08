@@ -1,0 +1,11 @@
+{
+  "$schema": "./schema/config.json",
+  "mode": "advisory",
+  "exclude": [
+    "**/node_modules/**",
+    "**/dist/**",
+    "**/coverage/**",
+    "corpus/cases/**",
+    "corpus/candidates/**"
+  ]
+}

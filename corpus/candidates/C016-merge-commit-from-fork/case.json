@@ -1,0 +1,64 @@
+{
+  "id": "C016",
+  "title": "Merge commit from fork",
+  "source": {
+    "type": "repo",
+    "repo": "https://github.com/honojs/hono",
+    "commit": "5463db2735476959b8af67756f4e513f4fe19115",
+    "license": "MIT"
+  },
+  "split": "calibration",
+  "commitMessage": "Merge commit from fork",
+  "context": "",
+  "ambiguous": false,
+  "expected": {
+    "move": {
+      "classification": "PENDIENTE",
+      "natures": []
+    },
+    "plies": [
+      {
+        "file": "src/middleware/jwk/index.test.ts",
+        "symbol": "describe(JWK)",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      },
+      {
+        "file": "src/middleware/jwk/jwk.ts",
+        "symbol": "jwk",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      },
+      {
+        "file": "src/middleware/jwt/index.test.ts",
+        "symbol": "describe(JWT)",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      },
+      {
+        "file": "src/middleware/jwt/jwt.ts",
+        "symbol": "jwt",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      }
+    ]
+  },
+  "reviewed": false,
+  "notes": "Candidato extraído automáticamente (hallazgos negativos: SEC-SECRET-002). Etiquetar antes de mover a corpus/cases/."
+}

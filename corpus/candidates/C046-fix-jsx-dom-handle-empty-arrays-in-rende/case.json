@@ -1,0 +1,44 @@
+{
+  "id": "C046",
+  "title": "fix(jsx/dom): handle empty arrays in render children loop (#4729)",
+  "source": {
+    "type": "repo",
+    "repo": "https://github.com/honojs/hono",
+    "commit": "11c7828fa7c44b871d8c77dfe87edbb4d46ffe44",
+    "license": "MIT"
+  },
+  "split": "calibration",
+  "commitMessage": "fix(jsx/dom): handle empty arrays in render children loop (#4729)\n\n* fix(jsx/dom): handle empty arrays in render children loop\n\nWhen an empty array is spliced into the children list, the loop index\nstill increments, causing the next child to be skipped. This leads to\na TypeError when accessing properties of undefined nodes.\n\nAdd i-- and continue after splice so the loop re-examines the same\nindex after flattening, correctly handling empty arrays.\n\n* ci: apply automated fixes\n\n---------\n\nCo-authored-by: Maks Pikov\nCo-authored-by: autofix-ci[bot]",
+  "context": "",
+  "ambiguous": false,
+  "expected": {
+    "move": {
+      "classification": "PENDIENTE",
+      "natures": []
+    },
+    "plies": [
+      {
+        "file": "src/jsx/dom/index.test.tsx",
+        "symbol": "describe(DOM)",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      },
+      {
+        "file": "src/jsx/dom/render.ts",
+        "symbol": "build",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      }
+    ]
+  },
+  "reviewed": false,
+  "notes": "Candidato extraído automáticamente (commit fix:; sin hallazgos (sirve para medir neutros)). Etiquetar antes de mover a corpus/cases/."
+}

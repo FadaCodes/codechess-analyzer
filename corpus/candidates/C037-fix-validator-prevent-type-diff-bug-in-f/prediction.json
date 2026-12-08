@@ -1,0 +1,36 @@
+{
+  "aviso": "Predicción de CodeChess. No la mires antes de etiquetar el caso: sesgaría la etiqueta.",
+  "move": {
+    "classification": "good",
+    "natures": [
+      "prophylactic",
+      "corrective"
+    ]
+  },
+  "plies": [
+    {
+      "file": "src/validator/validator.test.ts",
+      "symbol": "describe(Form validator prototype pollution prevention)",
+      "classification": "neutral",
+      "natures": [
+        "prophylactic",
+        "corrective"
+      ],
+      "loss": 0,
+      "rules": []
+    },
+    {
+      "file": "src/validator/validator.ts",
+      "symbol": "validator",
+      "classification": "good",
+      "natures": [
+        "corrective",
+        "prophylactic"
+      ],
+      "loss": 0,
+      "rules": [
+        "PROPH-TEST-001"
+      ]
+    }
+  ]
+}

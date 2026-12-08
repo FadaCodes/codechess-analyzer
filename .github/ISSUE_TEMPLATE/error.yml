@@ -1,0 +1,38 @@
+name: Reportar un error
+description: Algo no funciona como dice la documentación.
+labels: [error]
+body:
+  - type: textarea
+    id: que-paso
+    attributes:
+      label: Qué pasó
+      description: Qué hiciste, qué esperabas y qué obtuviste. Si hay un mensaje de error, pégalo completo.
+    validations:
+      required: true
+  - type: textarea
+    id: reproducir
+    attributes:
+      label: Cómo reproducirlo
+      description: Comandos exactos y, si puedes, un repositorio mínimo. No pegues código privado ni secretos.
+      render: shell
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Versión de CodeChess
+      description: "Salida de `npx @fadacode/codechess-analyzer --version`"
+    validations:
+      required: true
+  - type: input
+    id: entorno
+    attributes:
+      label: Node y sistema operativo
+      placeholder: "Node 22.20, macOS 15"
+    validations:
+      required: true
+  - type: dropdown
+    id: ia
+    attributes:
+      label: Modo de IA
+      options: [Sin IA, Agente de código (skill), Ollama]

@@ -1,0 +1,49 @@
+{
+  "aviso": "Predicción de CodeChess. No la mires antes de etiquetar el caso: sesgaría la etiqueta.",
+  "move": {
+    "classification": "dubious",
+    "natures": [
+      "prophylactic",
+      "corrective"
+    ]
+  },
+  "plies": [
+    {
+      "file": "src/utils/stream.test.ts",
+      "symbol": "describe(StreamingApi)",
+      "classification": "dubious",
+      "natures": [
+        "prophylactic",
+        "corrective"
+      ],
+      "loss": 15.3,
+      "rules": [
+        "ROB-FLOAT-001"
+      ]
+    },
+    {
+      "file": "src/utils/stream.test.ts",
+      "symbol": "describe(StreamingApi).start",
+      "classification": "neutral",
+      "natures": [
+        "prophylactic",
+        "corrective"
+      ],
+      "loss": 0,
+      "rules": []
+    },
+    {
+      "file": "src/utils/stream.ts",
+      "symbol": "StreamingApi.pipe",
+      "classification": "good",
+      "natures": [
+        "corrective",
+        "prophylactic"
+      ],
+      "loss": 0,
+      "rules": [
+        "PROPH-TEST-001"
+      ]
+    }
+  ]
+}

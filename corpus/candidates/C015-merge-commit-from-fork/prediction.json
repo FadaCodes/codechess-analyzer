@@ -1,0 +1,81 @@
+{
+  "aviso": "Predicción de CodeChess. No la mires antes de etiquetar el caso: sesgaría la etiqueta.",
+  "move": {
+    "classification": "dubious",
+    "natures": [
+      "prophylactic",
+      "refactoring"
+    ]
+  },
+  "plies": [
+    {
+      "file": "src/middleware/body-limit/index.test.ts",
+      "symbol": "describe(Body Limit Middleware)",
+      "classification": "dubious",
+      "natures": [
+        "prophylactic"
+      ],
+      "loss": 15.3,
+      "rules": [
+        "ROB-CATCH-001"
+      ]
+    },
+    {
+      "file": "src/middleware/body-limit/index.test.ts",
+      "symbol": "describe(Body Limit Middleware).start",
+      "classification": "neutral",
+      "natures": [
+        "prophylactic"
+      ],
+      "loss": 0,
+      "rules": []
+    },
+    {
+      "file": "src/middleware/body-limit/index.ts",
+      "symbol": "bodyLimit",
+      "classification": "neutral",
+      "natures": [
+        "prophylactic"
+      ],
+      "loss": 5.4,
+      "rules": [
+        "PERF-AWAIT-001",
+        "PROPH-TEST-001"
+      ]
+    },
+    {
+      "file": "src/middleware/body-limit/index.ts",
+      "symbol": "BodyLimitError",
+      "classification": "neutral",
+      "natures": [
+        "refactoring"
+      ],
+      "loss": 0,
+      "rules": []
+    },
+    {
+      "file": "src/middleware/body-limit/index.ts",
+      "symbol": "BodyLimitError.constructor",
+      "classification": "neutral",
+      "natures": [
+        "refactoring"
+      ],
+      "loss": 0,
+      "rules": []
+    },
+    {
+      "file": "src/middleware/body-limit/index.ts",
+      "symbol": "bodyLimit.start",
+      "classification": "good",
+      "natures": [
+        "prophylactic",
+        "corrective"
+      ],
+      "loss": 0,
+      "rules": [
+        "PROPH-TEST-001",
+        "CORR-FIX-001"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "aviso": "Predicción de CodeChess. No la mires antes de etiquetar el caso: sesgaría la etiqueta.",
+  "move": {
+    "classification": "neutral",
+    "natures": [
+      "refactoring",
+      "prophylactic"
+    ]
+  },
+  "plies": [
+    {
+      "file": "src/middleware/language/index.test.ts",
+      "symbol": "describe(languageDetector)",
+      "classification": "neutral",
+      "natures": [
+        "prophylactic",
+        "refactoring"
+      ],
+      "loss": 5.7,
+      "rules": [
+        "TYPE-ANY-001"
+      ]
+    },
+    {
+      "file": "src/middleware/language/language.ts",
+      "symbol": "detectFromQuery",
+      "classification": "neutral",
+      "natures": [
+        "refactoring"
+      ],
+      "loss": 0,
+      "rules": []
+    },
+    {
+      "file": "src/middleware/language/language.ts",
+      "symbol": "detectFromCookie",
+      "classification": "neutral",
+      "natures": [
+        "refactoring"
+      ],
+      "loss": 0,
+      "rules": []
+    },
+    {
+      "file": "src/middleware/language/language.ts",
+      "symbol": "detectFromPath",
+      "classification": "neutral",
+      "natures": [
+        "refactoring"
+      ],
+      "loss": 0,
+      "rules": []
+    },
+    {
+      "file": "src/middleware/language/language.ts",
+      "symbol": "detectLanguage",
+      "classification": "neutral",
+      "natures": [
+        "refactoring"
+      ],
+      "loss": 0,
+      "rules": []
+    },
+    {
+      "file": "src/middleware/language/language.ts",
+      "symbol": "languageDetector",
+      "classification": "neutral",
+      "natures": [
+        "refactoring"
+      ],
+      "loss": 0,
+      "rules": []
+    }
+  ]
+}

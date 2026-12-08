@@ -1,0 +1,87 @@
+{
+  "name": "@fadacode/codechess-analyzer",
+  "version": "0.1.0",
+  "description": "Evalúa tus commits como partidas de ajedrez: clasifica cada movimiento y propone la mejor jugada.",
+  "license": "Apache-2.0",
+  "author": {
+    "name": "Fadacode",
+    "url": "https://github.com/FadaCodes"
+  },
+  "type": "module",
+  "bin": {
+    "codechess": "dist/cli.js"
+  },
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "schema",
+    "skills",
+    "LICENSE",
+    "fonts",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "keywords": [
+    "code-review",
+    "git",
+    "static-analysis",
+    "typescript",
+    "chess",
+    "cli"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/FadaCodes/codechess-analyzer.git"
+  },
+  "scripts": {
+    "build": "tsup && npm run schemas",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:e2e": "vitest run --config vitest.e2e.config.ts",
+    "test:watch": "vitest",
+    "coverage": "vitest run --coverage",
+    "codechess": "node dist/cli.js",
+    "schemas": "node dist/cli.js schema config -o schema/config.json && node dist/cli.js schema game -o schema/game.json",
+    "eval": "node dist/cli.js eval-corpus",
+    "prepublishOnly": "npm run typecheck && npm run lint && npm test && npm run build && npm run test:e2e && npm run eval -- --strict"
+  },
+  "dependencies": {
+    "commander": "15.1.0",
+    "execa": "10.2.1",
+    "picocolors": "1.1.1",
+    "picomatch": "4.0.7",
+    "typescript": "~6.0.3",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/jsdom": "28.0.3",
+    "@types/node": "22.20.5",
+    "@types/picomatch": "4.0.3",
+    "@vitest/coverage-v8": "5.1.0",
+    "eslint": "10.16.0",
+    "jsdom": "29.1.1",
+    "subset-font": "2.10.0",
+    "tsup": "9.0.0",
+    "typescript-eslint": "8.74.0",
+    "vitest": "5.1.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "homepage": "https://github.com/FadaCodes/codechess-analyzer#readme",
+  "bugs": {
+    "url": "https://github.com/FadaCodes/codechess-analyzer/issues"
+  }
+}

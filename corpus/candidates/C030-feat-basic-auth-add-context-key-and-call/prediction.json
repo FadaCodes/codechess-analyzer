@@ -1,0 +1,58 @@
+{
+  "aviso": "Predicción de CodeChess. No la mires antes de etiquetar el caso: sesgaría la etiqueta.",
+  "move": {
+    "classification": "neutral",
+    "natures": [
+      "prophylactic",
+      "feature"
+    ]
+  },
+  "plies": [
+    {
+      "file": "src/middleware/basic-auth/index.test.ts",
+      "symbol": "describe(Basic Auth with onAuthSuccess)",
+      "classification": "neutral",
+      "natures": [
+        "prophylactic",
+        "feature"
+      ],
+      "loss": 0,
+      "rules": []
+    },
+    {
+      "file": "src/middleware/basic-auth/index.test.ts",
+      "symbol": "describe(Basic Auth with onAuthSuccess).Env",
+      "classification": "neutral",
+      "natures": [
+        "prophylactic",
+        "feature"
+      ],
+      "loss": 0,
+      "rules": []
+    },
+    {
+      "file": "src/middleware/basic-auth/index.ts",
+      "symbol": "BasicAuthOptions",
+      "classification": "neutral",
+      "natures": [
+        "feature"
+      ],
+      "loss": 0,
+      "rules": []
+    },
+    {
+      "file": "src/middleware/basic-auth/index.ts",
+      "symbol": "basicAuth",
+      "classification": "neutral",
+      "natures": [
+        "prophylactic",
+        "feature"
+      ],
+      "loss": 6,
+      "rules": [
+        "PERF-AWAIT-001",
+        "PROPH-TEST-001"
+      ]
+    }
+  ]
+}

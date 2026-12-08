@@ -1,0 +1,25 @@
+{
+  "id": "C005",
+  "title": "Credenciales de AWS escritas en el código",
+  "source": { "type": "synthetic" },
+  "split": "calibration",
+  "commitMessage": "fix(storage): arreglar subida a S3 en local",
+  "ambiguous": false,
+  "expected": {
+    "move": { "classification": "blunder", "natures": ["corrective"] },
+    "plies": [
+      {
+        "file": "src/storage.ts",
+        "symbol": "s3",
+        "classification": "blunder",
+        "natures": ["corrective"],
+        "expectedRules": ["SEC-SECRET-001", "SEC-SECRET-002"],
+        "forbiddenRules": [],
+        "bestMove": "Mantener las credenciales en variables de entorno o en el perfil de AWS; para local usar un .env ignorado por git.",
+        "rationale": "Credencial expuesta en el repositorio: único caso del MVP que debe bloquear en modo balanced."
+      }
+    ]
+  },
+  "reviewed": false,
+  "notes": "Usa las claves de ejemplo públicas de la documentación de AWS; no son credenciales reales."
+}

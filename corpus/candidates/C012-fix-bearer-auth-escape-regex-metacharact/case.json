@@ -1,0 +1,44 @@
+{
+  "id": "C012",
+  "title": "fix(bearer-auth): escape regex metacharacters in bearer auth prefix option (#4750)",
+  "source": {
+    "type": "repo",
+    "repo": "https://github.com/honojs/hono",
+    "commit": "0c0bf8d789949d69d4e5bea244c468d2c7d9986b",
+    "license": "MIT"
+  },
+  "split": "calibration",
+  "commitMessage": "fix(bearer-auth): escape regex metacharacters in bearer auth prefix option (#4750)\n\n* fix: escape regex metacharacters in bearer auth prefix option\n\n* Update index.ts\n\n* for nodejs 22\n\n* Fixed to simple approaches\n\n---------\n\nCo-authored-by: EdamAmex\nCo-authored-by: Yusuke Wada",
+  "context": "",
+  "ambiguous": false,
+  "expected": {
+    "move": {
+      "classification": "PENDIENTE",
+      "natures": []
+    },
+    "plies": [
+      {
+        "file": "src/middleware/bearer-auth/index.test.ts",
+        "symbol": "describe(Bearer Auth with prefix containing regex metacharacters)",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      },
+      {
+        "file": "src/middleware/bearer-auth/index.ts",
+        "symbol": "bearerAuth",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      }
+    ]
+  },
+  "reviewed": false,
+  "notes": "Candidato extraído automáticamente (hallazgos negativos: PERF-AWAIT-001; commit fix:; señales positivas: PROPH-TEST-001). Etiquetar antes de mover a corpus/cases/."
+}

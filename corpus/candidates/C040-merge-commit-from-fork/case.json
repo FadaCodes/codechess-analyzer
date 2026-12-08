@@ -1,0 +1,54 @@
+{
+  "id": "C040",
+  "title": "Merge commit from fork",
+  "source": {
+    "type": "repo",
+    "repo": "https://github.com/honojs/hono",
+    "commit": "0c45036d6b0ddf42ab2fa44639dc8710825d5c0f",
+    "license": "MIT"
+  },
+  "split": "calibration",
+  "commitMessage": "Merge commit from fork",
+  "context": "",
+  "ambiguous": false,
+  "expected": {
+    "move": {
+      "classification": "PENDIENTE",
+      "natures": []
+    },
+    "plies": [
+      {
+        "file": "src/jsx/base.ts",
+        "symbol": "memo",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      },
+      {
+        "file": "src/jsx/index.test.tsx",
+        "symbol": "imports",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      },
+      {
+        "file": "src/jsx/index.test.tsx",
+        "symbol": "describe(memo)",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      }
+    ]
+  },
+  "reviewed": false,
+  "notes": "Candidato extraído automáticamente (hallazgos negativos: TYPE-ANY-001). Etiquetar antes de mover a corpus/cases/."
+}

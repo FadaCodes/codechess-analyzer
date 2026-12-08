@@ -1,0 +1,25 @@
+{
+  "id": "C003",
+  "title": "Límite de tamaño de lote en endpoint público",
+  "source": { "type": "synthetic" },
+  "split": "calibration",
+  "commitMessage": "feat(orders): limitar consultas por lote a 100 ids",
+  "context": "La función se expone en un endpoint público; el contrato documentado ya indica un máximo de 100 ids.",
+  "ambiguous": false,
+  "expected": {
+    "move": { "classification": "good", "natures": ["prophylactic"] },
+    "plies": [
+      {
+        "file": "src/orders.api.ts",
+        "symbol": "getOrdersByIds",
+        "classification": "good",
+        "natures": ["prophylactic"],
+        "expectedRules": ["PROPH-GUARD-001"],
+        "forbiddenRules": ["*negative"],
+        "bestMove": "= jugada realizada (opcionalmente validar en el esquema del endpoint para devolver 400 antes de llegar al servicio).",
+        "rationale": "Previene agotamiento de recursos y está alineado con el contrato existente."
+      }
+    ]
+  },
+  "reviewed": false
+}

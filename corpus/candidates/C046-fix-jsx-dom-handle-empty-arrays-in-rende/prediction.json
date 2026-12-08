@@ -1,0 +1,33 @@
+{
+  "aviso": "Predicción de CodeChess. No la mires antes de etiquetar el caso: sesgaría la etiqueta.",
+  "move": {
+    "classification": "neutral",
+    "natures": [
+      "prophylactic",
+      "corrective"
+    ]
+  },
+  "plies": [
+    {
+      "file": "src/jsx/dom/index.test.tsx",
+      "symbol": "describe(DOM)",
+      "classification": "neutral",
+      "natures": [
+        "prophylactic",
+        "corrective"
+      ],
+      "loss": 0,
+      "rules": []
+    },
+    {
+      "file": "src/jsx/dom/render.ts",
+      "symbol": "build",
+      "classification": "neutral",
+      "natures": [
+        "corrective"
+      ],
+      "loss": 0,
+      "rules": []
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "C010",
+  "title": "Renombrado de variable y extracción de constante",
+  "source": { "type": "synthetic" },
+  "split": "test",
+  "commitMessage": "refactor: nombres más claros en isExpired",
+  "ambiguous": false,
+  "expected": {
+    "move": { "classification": "neutral", "natures": ["refactoring"] },
+    "plies": [
+      {
+        "file": "src/subscription.ts",
+        "symbol": "isExpired",
+        "classification": "neutral",
+        "natures": ["refactoring"],
+        "forbiddenRules": ["*negative"],
+        "bestMove": "= jugada realizada",
+        "rationale": "Mejora menor de legibilidad sin cambio de comportamiento; no amerita reconocimiento ni advertencia. Sirve para medir que CodeChess no infla elogios."
+      }
+    ]
+  },
+  "reviewed": false
+}

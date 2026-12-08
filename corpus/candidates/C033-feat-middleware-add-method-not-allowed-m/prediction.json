@@ -1,0 +1,80 @@
+{
+  "aviso": "Predicción de CodeChess. No la mires antes de etiquetar el caso: sesgaría la etiqueta.",
+  "move": {
+    "classification": "good",
+    "natures": [
+      "prophylactic",
+      "feature"
+    ]
+  },
+  "plies": [
+    {
+      "file": "src/middleware/method-not-allowed/index.test.ts",
+      "symbol": "imports",
+      "classification": "neutral",
+      "natures": [
+        "prophylactic",
+        "feature"
+      ],
+      "loss": 0,
+      "rules": []
+    },
+    {
+      "file": "src/middleware/method-not-allowed/index.test.ts",
+      "symbol": "describe(Method Not Allowed Middleware)",
+      "classification": "neutral",
+      "natures": [
+        "prophylactic",
+        "feature"
+      ],
+      "loss": 0,
+      "rules": []
+    },
+    {
+      "file": "src/middleware/method-not-allowed/index.ts",
+      "symbol": "imports",
+      "classification": "neutral",
+      "natures": [
+        "feature"
+      ],
+      "loss": 0,
+      "rules": []
+    },
+    {
+      "file": "src/middleware/method-not-allowed/index.ts",
+      "symbol": "MethodNotAllowedHandler",
+      "classification": "neutral",
+      "natures": [
+        "feature"
+      ],
+      "loss": 0,
+      "rules": []
+    },
+    {
+      "file": "src/middleware/method-not-allowed/index.ts",
+      "symbol": "MethodNotAllowedOptions",
+      "classification": "neutral",
+      "natures": [
+        "feature"
+      ],
+      "loss": 5.7,
+      "rules": [
+        "TYPE-ANY-001",
+        "TYPE-ANY-001"
+      ]
+    },
+    {
+      "file": "src/middleware/method-not-allowed/index.ts",
+      "symbol": "methodNotAllowed",
+      "classification": "good",
+      "natures": [
+        "prophylactic",
+        "feature"
+      ],
+      "loss": 0,
+      "rules": [
+        "PROPH-TEST-001"
+      ]
+    }
+  ]
+}

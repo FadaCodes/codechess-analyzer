@@ -1,0 +1,44 @@
+{
+  "id": "C037",
+  "title": "fix(validator): prevent type diff bug in form data parsing (#4753)",
+  "source": {
+    "type": "repo",
+    "repo": "https://github.com/honojs/hono",
+    "commit": "4bb70fafbc4819b2e3ef64a0c5fb4ba55e315bba",
+    "license": "MIT"
+  },
+  "split": "test",
+  "commitMessage": "fix(validator): prevent type diff bug in form data parsing (#4753)\n\n* fix(validator): prevent prototype pollution in form data parsing\n\nUse Object.create(null) instead of {} for the form data object and\nreplace `key in form` with `Object.hasOwn(form, key)` to prevent\n__proto__ keys in FormData from polluting the object prototype chain.\n\nAdd regression tests verifying null prototype and safe __proto__ handling.\n\n* chore: clean up comments in validator.test.ts\n\nRemove commented-out lines in the validator test.",
+  "context": "",
+  "ambiguous": false,
+  "expected": {
+    "move": {
+      "classification": "PENDIENTE",
+      "natures": []
+    },
+    "plies": [
+      {
+        "file": "src/validator/validator.test.ts",
+        "symbol": "describe(Form validator prototype pollution prevention)",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      },
+      {
+        "file": "src/validator/validator.ts",
+        "symbol": "validator",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      }
+    ]
+  },
+  "reviewed": false,
+  "notes": "Candidato extraído automáticamente (commit fix:; señales positivas: PROPH-TEST-001). Etiquetar antes de mover a corpus/cases/."
+}

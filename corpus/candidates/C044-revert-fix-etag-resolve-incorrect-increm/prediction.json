@@ -1,0 +1,55 @@
+{
+  "aviso": "Predicción de CodeChess. No la mires antes de etiquetar el caso: sesgaría la etiqueta.",
+  "move": {
+    "classification": "neutral",
+    "natures": [
+      "prophylactic",
+      "feature",
+      "refactoring"
+    ]
+  },
+  "plies": [
+    {
+      "file": "src/middleware/etag/digest.ts",
+      "symbol": "mergeBuffers",
+      "classification": "neutral",
+      "natures": [
+        "feature"
+      ],
+      "loss": 0,
+      "rules": []
+    },
+    {
+      "file": "src/middleware/etag/digest.ts",
+      "symbol": "generateDigest",
+      "classification": "neutral",
+      "natures": [
+        "refactoring"
+      ],
+      "loss": 4.5,
+      "rules": [
+        "PERF-AWAIT-001"
+      ]
+    },
+    {
+      "file": "src/middleware/etag/index.test.ts",
+      "symbol": "describe(Etag Middleware)",
+      "classification": "neutral",
+      "natures": [
+        "prophylactic"
+      ],
+      "loss": 0,
+      "rules": []
+    },
+    {
+      "file": "src/middleware/etag/index.test.ts",
+      "symbol": "describe(Etag Middleware).start",
+      "classification": "neutral",
+      "natures": [
+        "prophylactic"
+      ],
+      "loss": 0,
+      "rules": []
+    }
+  ]
+}

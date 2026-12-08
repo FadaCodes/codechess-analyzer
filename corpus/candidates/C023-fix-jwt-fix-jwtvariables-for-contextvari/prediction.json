@@ -1,0 +1,57 @@
+{
+  "aviso": "Predicción de CodeChess. No la mires antes de etiquetar el caso: sesgaría la etiqueta.",
+  "move": {
+    "classification": "neutral",
+    "natures": [
+      "prophylactic",
+      "corrective"
+    ]
+  },
+  "plies": [
+    {
+      "file": "src/middleware/jwt/index.test.ts",
+      "symbol": "imports",
+      "classification": "neutral",
+      "natures": [
+        "prophylactic",
+        "corrective"
+      ],
+      "loss": 0,
+      "rules": []
+    },
+    {
+      "file": "src/middleware/jwt/index.test.ts",
+      "symbol": "describe(JWT)",
+      "classification": "neutral",
+      "natures": [
+        "prophylactic",
+        "corrective"
+      ],
+      "loss": 5.7,
+      "rules": [
+        "TYPE-ANY-001"
+      ]
+    },
+    {
+      "file": "src/middleware/jwt/index.test.ts",
+      "symbol": "describe(JWT).User",
+      "classification": "neutral",
+      "natures": [
+        "prophylactic",
+        "corrective"
+      ],
+      "loss": 0,
+      "rules": []
+    },
+    {
+      "file": "src/middleware/jwt/index.ts",
+      "symbol": "'../..'.ContextVariableMap",
+      "classification": "neutral",
+      "natures": [
+        "corrective"
+      ],
+      "loss": 0,
+      "rules": []
+    }
+  ]
+}

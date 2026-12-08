@@ -1,0 +1,64 @@
+{
+  "id": "C025",
+  "title": "fix(stream): upgrade `@hono/node-server` to v2 and fix abort handling (#4940)",
+  "source": {
+    "type": "repo",
+    "repo": "https://github.com/honojs/hono",
+    "commit": "e2f252a8745eb25f06485b8d43e8410bf027c8ef",
+    "license": "MIT"
+  },
+  "split": "calibration",
+  "commitMessage": "fix(stream): upgrade `@hono/node-server` to v2 and fix abort handling (#4940)",
+  "context": "",
+  "ambiguous": false,
+  "expected": {
+    "move": {
+      "classification": "PENDIENTE",
+      "natures": []
+    },
+    "plies": [
+      {
+        "file": "runtime-tests/node/index.test.ts",
+        "symbol": "describe(stream)",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      },
+      {
+        "file": "runtime-tests/node/index.test.ts",
+        "symbol": "describe(streamSSE)",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      },
+      {
+        "file": "src/utils/stream.ts",
+        "symbol": "StreamingApi.constructor",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      },
+      {
+        "file": "src/utils/stream.ts",
+        "symbol": "StreamingApi.close",
+        "classification": "PENDIENTE",
+        "natures": [],
+        "expectedRules": [],
+        "forbiddenRules": [],
+        "bestMove": "PENDIENTE",
+        "rationale": "PENDIENTE"
+      }
+    ]
+  },
+  "reviewed": false,
+  "notes": "Candidato extraído automáticamente (hallazgos negativos: ROB-CATCH-001; commit fix:). Etiquetar antes de mover a corpus/cases/."
+}
