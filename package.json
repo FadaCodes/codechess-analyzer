@@ -1,6 +1,6 @@
 {
   "name": "@fadacode/codechess-analyzer",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Evalúa tus commits como partidas de ajedrez: clasifica cada movimiento y propone la mejor jugada.",
   "license": "Apache-2.0",
   "author": {
@@ -9,7 +9,7 @@
   },
   "type": "module",
   "bin": {
-    "codechess": "dist/cli.js"
+    "codechess-analyzer": "dist/cli.js"
   },
   "types": "./dist/index.d.ts",
   "exports": {
@@ -51,7 +51,7 @@
     "test:e2e": "vitest run --config vitest.e2e.config.ts",
     "test:watch": "vitest",
     "coverage": "vitest run --coverage",
-    "codechess": "node dist/cli.js",
+    "codechess-analyzer": "node dist/cli.js",
     "schemas": "node dist/cli.js schema config -o schema/config.json && node dist/cli.js schema game -o schema/game.json",
     "eval": "node dist/cli.js eval-corpus",
     "prepublishOnly": "npm run typecheck && npm run lint && npm test && npm run build && npm run test:e2e && npm run eval -- --strict"

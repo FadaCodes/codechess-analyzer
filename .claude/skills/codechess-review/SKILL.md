@@ -47,7 +47,7 @@ Si tu agente ya lee este archivo como skill, ignora esta sección.
 
 Usa la primera opción que responda a `--version`:
 
-1. `npx --no-install codechess`: la versión instalada en el proyecto
+1. `npx --no-install codechess-analyzer`: la versión instalada en el proyecto
    (`npm i -D @fadacode/codechess-analyzer`).
 2. `npx @fadacode/codechess-analyzer@{{CODECHESS_VERSION}}`: la misma versión con la que se instaló esta
    skill; npx la descarga de npm si hace falta.

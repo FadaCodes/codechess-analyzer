@@ -7,6 +7,17 @@ menor puede incluir cambios incompatibles; se indican siempre aquí.
 
 ## [Sin publicar]
 
+## [0.2.0]
+
+### Cambiado (incompatible)
+
+- El comando instalado pasa a llamarse `codechess-analyzer`, igual que el paquete
+  `@fadacode/codechess-analyzer`. Si lo instalaste como dependencia o de forma global,
+  usa `codechess-analyzer` en lugar de `codechess`. Con npx no cambia nada:
+  `npx @fadacode/codechess-analyzer review`.
+- La skill `codechess-review` usa `npx --no-install codechess-analyzer`. Después de
+  actualizar, reinstálala con `npx @fadacode/codechess-analyzer skill install --force`.
+
 ## [0.1.0]
 
 Primera versión pública.
@@ -56,5 +67,6 @@ Primera versión pública.
 - El texto que viene del repositorio o de la configuración se limpia de secuencias
   de control antes de mostrarse en la terminal.
 
-[Sin publicar]: https://github.com/FadaCodes/codechess-analyzer/compare/v0.1.0...HEAD
+[Sin publicar]: https://github.com/FadaCodes/codechess-analyzer/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/FadaCodes/codechess-analyzer/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/FadaCodes/codechess-analyzer/releases/tag/v0.1.0

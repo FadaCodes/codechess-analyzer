@@ -357,7 +357,7 @@ async function evalCorpus(dir: string, opts: { strict: boolean; ai: boolean; dry
 z.config(z.locales.es());
 
 const program = new Command()
-  .name("codechess")
+  .name("codechess-analyzer")
   .description("Evalúa tus commits como partidas de ajedrez.")
   .version(version, "-V, --version", "muestra la versión")
   .helpOption("-h, --help", "muestra la ayuda")

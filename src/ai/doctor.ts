@@ -1,5 +1,5 @@
 /**
- * `codechess ai doctor`: qué opciones de IA tiene este equipo (ADR-009).
+ * `codechess-analyzer ai doctor`: qué opciones de IA tiene este equipo (ADR-009).
  * Recomienda un modelo local según la memoria y comprueba Ollama y las credenciales.
  */
 import { totalmem } from "node:os";

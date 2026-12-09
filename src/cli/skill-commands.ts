@@ -1,5 +1,5 @@
 /**
- * `codechess skill install|uninstall` (ADR-010): detecta los agentes de código del
+ * `codechess-analyzer skill install|uninstall` (ADR-010): detecta los agentes de código del
  * usuario, muestra qué va a hacer y pregunta antes de tocar nada. Nunca decide sola:
  * sin terminal interactiva exige `--agent` y/o `--yes`.
  */

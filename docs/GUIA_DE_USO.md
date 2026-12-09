@@ -15,7 +15,7 @@ Requisitos: Node ≥ 22.12 y un repositorio git con código TypeScript o JavaScr
 ```bash
 npx @fadacode/codechess-analyzer review                 # sin instalar nada (npx lo descarga)
 npm install --save-dev @fadacode/codechess-analyzer     # o como dependencia del proyecto (recomendado para equipos y CI)
-npm install --global @fadacode/codechess-analyzer       # o globalmente: el comando queda como `codechess`
+npm install --global @fadacode/codechess-analyzer       # o globalmente: el comando queda como `codechess-analyzer`
 ```
 
 En esta guía se usa `npx @fadacode/codechess-analyzer …`, que funciona en los tres casos.
