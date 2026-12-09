@@ -19,7 +19,7 @@ export interface OllamaOptions {
   numCtx: number;
   /** Jugadas por petición (ai.ollama.batchSize). */
   batchSize?: number;
-  /** La generación local es lenta: por defecto, 10 minutos. */
+  /** La generación local es lenta: por defecto, 10 minutos (ai.ollama.timeoutMinutes). */
   timeoutMs?: number;
   /** Inyectable para tests. */
   fetchImpl?: typeof fetch;
@@ -71,7 +71,10 @@ export function networkError(err: unknown, host: string, timeoutMs: number): AiE
   const slow =
     "prueba un modelo más chico (npx @fadacode/codechess-analyzer ai doctor) o lotes más chicos (ai.ollama.batchSize en codechess.config.json).";
   if (err instanceof Error && err.name === "TimeoutError") {
-    return new AiError("timeout", `El modelo tardó más de ${Math.round(timeoutMs / 60_000)} minutos en responder; ${slow}`);
+    return new AiError(
+      "timeout",
+      `El modelo tardó más de ${Math.round(timeoutMs / 60_000)} minutos en responder. Sube ai.ollama.timeoutMinutes en codechess.config.json, o ${slow}`,
+    );
   }
   const code = errorCode(err);
   switch (code) {
@@ -85,8 +88,9 @@ export function networkError(err: unknown, host: string, timeoutMs: number): AiE
     case "EHOSTUNREACH":
       return new AiError("network", `${host} no respondió a la conexión. ¿Está encendido ese equipo y Ollama abierto?`);
     case "UND_ERR_HEADERS_TIMEOUT":
+      return new AiError("timeout", `El modelo tardó más de 5 minutos en empezar a responder (este límite no se configura); ${slow}`);
     case "UND_ERR_BODY_TIMEOUT":
-      return new AiError("timeout", `El modelo tardó demasiado en responder (más de 5 minutos sin enviar datos); ${slow}`);
+      return new AiError("timeout", `El modelo dejó de enviar datos durante más de 5 minutos; ${slow}`);
     case "ECONNRESET":
     case "UND_ERR_SOCKET":
       return new AiError(

@@ -25,6 +25,7 @@ import { SKILL_NAME, SkillError, skillStatus } from "../skill/install.js";
 import { registerSkillCommands, skillLocations } from "./skill-commands.js";
 import { InitError, writeInitialConfig } from "./init.js";
 import { createProgress } from "./progress.js";
+import { resolveFormat, writesExtraHtml } from "./report-format.js";
 import { OutputError, writeOutput } from "./output.js";
 import { parseGameSpec, UsageError } from "./game-spec.js";
 import type { RawPly } from "../plies/build-plies.js";
@@ -191,7 +192,7 @@ async function reviewWithProgress(target: string | undefined, opts: ReviewOption
   const { config, path: configPath, warnings: configWarnings } = loadConfig(raw.root, ALL_RULE_IDS);
   for (const w of configWarnings) console.error(pc.yellow(`aviso: ${safe(w)}`));
   const mode = opts.mode ?? config.mode;
-  const format = opts.format ?? config.report.format;
+  const format = resolveFormat({ ...(opts.format ? { format: opts.format } : {}), open: opts.open, configFormat: config.report.format });
   const rules = applyRuleOverrides(BUILTIN_RULES, config.rules);
   if (opts.aiExport && opts.aiImport) throw new ExchangeError("Usa --ai-export o --ai-import, no los dos a la vez.");
   // --ai-export: prepara la solicitud para el agente del usuario (sin red). --ai-import: aplica su respuesta.
@@ -203,6 +204,13 @@ async function reviewWithProgress(target: string | undefined, opts: ReviewOption
     console.error(pc.yellow("aviso: ai.enabled en codechess.config.json no envía código por sí solo; usa --ai o CODECHESS_AI=1."));
   }
   const aiRequested = opts.ai || opts.dryRun || aiFromEnv || Boolean(opts.aiExport) || imported !== null;
+  // Con una evaluación real de IA y salida en la terminal, también se guarda el HTML.
+  const extraHtml = writesExtraHtml(format, {
+    ai: opts.ai || aiFromEnv,
+    dryRun: opts.dryRun,
+    aiExport: Boolean(opts.aiExport),
+    aiImport: imported !== null,
+  });
   if (aiRequested && !opts.aiExport && !imported) warnAiDestination(config);
   const ai = !aiRequested
     ? undefined
@@ -229,7 +237,7 @@ async function reviewWithProgress(target: string | undefined, opts: ReviewOption
     limits: config.limits,
     pathFilter: pathFilter(config),
     eslint: opts.eslint,
-    withViews: format === "html",
+    withViews: format === "html" || extraHtml,
     ...(ai ? { ai } : {}),
     onProgress: progress.handle,
   });
@@ -251,13 +259,21 @@ async function reviewWithProgress(target: string | undefined, opts: ReviewOption
   ruleTitles.set(CORR_FIX_RULE_ID, "Corrige un problema previo");
   for (const [cat, title] of Object.entries(AI_CATEGORY_TITLE)) ruleTitles.set(`AI-${cat.toUpperCase()}`, title);
 
+  const writeHtmlReport = (): string => {
+    const out = resolve(opts.out ?? defaultReportPath(raw.root, raw.head));
+    writeOutput(raw.root, out, renderHtml({ game, views, mode, version, generatedAt: new Date(), ruleTitles, integrations }));
+    return out;
+  };
+  const shown = (path: string): string => {
+    const rel = relative(process.cwd(), path);
+    return rel && !rel.startsWith("..") ? rel : path;
+  };
+
   if (format === "json") {
     console.log(JSON.stringify(game, null, 2));
   } else if (format === "html") {
-    const out = resolve(opts.out ?? defaultReportPath(raw.root, raw.head));
-    writeOutput(raw.root, out, renderHtml({ game, views, mode, version, generatedAt: new Date(), ruleTitles, integrations }));
-    const shownOut = relative(process.cwd(), out);
-    console.log(`♟ Reporte generado: ${pc.bold(shownOut && !shownOut.startsWith("..") ? shownOut : out)}`);
+    const out = writeHtmlReport();
+    console.log(`♟ Reporte generado: ${pc.bold(shown(out))}`);
     console.log(pc.dim("  Contiene código de tu repositorio: compártelo con criterio."));
     if (opts.open) await openFile(out);
   } else {
@@ -269,6 +285,13 @@ async function reviewWithProgress(target: string | undefined, opts: ReviewOption
     }
   }
   if (aiReport) printAiReport(aiReport, opts.showPrompt);
+  // Solo si la IA evaluó algo: si Ollama no respondió, el HTML no aportaría nada nuevo.
+  if (extraHtml && aiReport?.moves.some((m) => m.stats !== undefined)) {
+    const out = writeHtmlReport();
+    console.log(`\n♟ Reporte HTML (con la evaluación de IA): ${pc.bold(shown(out))}`);
+    if (opts.open) await openFile(out);
+    else console.log(pc.dim("  Ábrelo en el navegador, o agrega --open la próxima vez. Contiene código de tu repositorio."));
+  }
   // Si se pidió la IA explícitamente (--ai) y Ollama no responde, tarda demasiado o falta el modelo, se informa con código 2.
   if (opts.ai && !opts.dryRun && aiReport?.moves.some((m) => m.error?.kind === "network" || m.error?.kind === "timeout" || m.error?.kind === "not-found")) {
     process.exitCode = 2;
@@ -395,15 +418,15 @@ program
   .argument("[target]", targetArg)
   .option("--staged", "analizar los cambios en stage (es lo predeterminado)", false)
   .addOption(formatOption(["pretty", "json", "html"]))
-  .option("--out <archivo>", "con --format html: ruta del reporte (por defecto .codechess/reports/review-<commit>.html)")
-  .option("--open", "con --format html: abrir el reporte en el navegador", false)
+  .option("--out <archivo>", "ruta del reporte HTML (por defecto .codechess/reports/review-<commit>.html)")
+  .option("--open", "abrir el reporte HTML en el navegador (sin --format, implica html)", false)
   .addOption(
     new Option("--mode <mode>", "política: advisory (nunca bloquea) o balanced (bloquea graves errores confirmados)")
       .choices(["advisory", "balanced"]),
   )
   .option("-v, --verbose", "mostrar también las jugadas neutras y la evidencia de las positivas", false)
   .option("--no-eslint", "no ejecutar el ESLint del proyecto")
-  .option("--ai", "evaluar también con IA usando un modelo local de Ollama (ver ai doctor)", false)
+  .option("--ai", "evaluar también con IA usando un modelo local de Ollama (ver ai doctor); guarda además el reporte HTML", false)
   .option("--dry-run", "con IA: mostrar qué se enviaría y cuántos tokens ocupa, sin enviar nada", false)
   .option("--show-prompt", "con IA: imprimir el prompt completo", false)
   .option("--ai-export <archivo>", "preparar la solicitud de IA para tu agente de código (no envía nada)")

@@ -139,6 +139,13 @@
               "type": "integer",
               "minimum": 1,
               "maximum": 40
+            },
+            "timeoutMinutes": {
+              "default": 10,
+              "description": "Tiempo máximo por petición a Ollama (cada lote), en minutos. Aparte, si el modelo tarda más de 5 minutos en empezar a responder, la conexión se corta.",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 60
             }
           },
           "additionalProperties": false

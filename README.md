@@ -94,8 +94,12 @@ Veredicto: REQUIERE REVISIÓN (modo advisory: informa, nunca bloquea)
 ### Reporte visual
 
 ```bash
-npx @fadacode/codechess-analyzer review main..HEAD --format html --open
+npx @fadacode/codechess-analyzer review main..HEAD --open    # --open sin --format genera el HTML y lo abre
 ```
+
+Con IA (`--ai` o la respuesta de tu agente), el HTML se guarda siempre en
+`.codechess/reports/` además del reporte en la terminal, así no hace falta repetir la
+evaluación para verlo.
 
 Un archivo HTML autocontenido con la revisión como en una app de ajedrez:
 - animación entre el código anterior y el nuevo;
@@ -234,6 +238,7 @@ ejemplo con solo lo que cambia:
 | `ai.ollama.host` | `http://127.0.0.1:11434` | Solo un host local, sin ruta; uno remoto se define con `OLLAMA_HOST` |
 | `ai.ollama.numCtx` | `16384` | Ventana de contexto que se pide a Ollama |
 | `ai.ollama.batchSize` | `5` | Jugadas por petición a Ollama (1–40). Lotes chicos responden antes y fallan menos; los que fallan se reintentan |
+| `ai.ollama.timeoutMinutes` | `10` | Tiempo máximo por petición a Ollama (cada lote), de 1 a 60. Aparte, si el modelo tarda más de 5 minutos en empezar a responder, la conexión se corta |
 | `report.format` | `pretty` | Formato por defecto: `pretty`, `json` o `html` |
 | `report.language` | `es` | Idioma del reporte (por ahora solo español) |
 | `limits.maxMovesPerGame` | `50` | Máximo de movimientos (commits) por partida |

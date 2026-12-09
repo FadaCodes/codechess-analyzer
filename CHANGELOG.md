@@ -21,7 +21,12 @@ menor puede incluir cambios incompatibles; se indican siempre aquí.
   con `--ai`, cada fase de la petición al modelo (enviando, cargando y leyendo,
   generando con los tokens recibidos, validando), con el tiempo transcurrido. Va a
   stderr; en CI o con la salida redirigida solo quedan las líneas finales de la IA.
+- Con una evaluación de IA (`--ai`, `CODECHESS_AI=1` o `--ai-import`) y salida en la
+  terminal, el reporte HTML también se guarda en `.codechess/reports/`, sin repetir la
+  evaluación. `--open` sin `--format` genera el HTML y lo abre.
 - `ai.ollama.batchSize` (por defecto 5): las jugadas se envían a Ollama en lotes.
+- `ai.ollama.timeoutMinutes` (por defecto 10, de 1 a 60): tiempo máximo por petición a
+  Ollama. Antes era fijo.
 - Reintentos con Ollama: un lote con respuesta inválida o cortada se parte en dos; una
   sola jugada se repite variando la generación; un error del servidor se repite una
   vez. Lo que siga fallando se informa por jugada y el resto se conserva.

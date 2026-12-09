@@ -68,6 +68,7 @@ export function makeProvider(config: Pick<Config, "ai">, gb?: number): AiProvide
     model: resolveModel(config, gb),
     numCtx: config.ai.ollama.numCtx,
     batchSize: config.ai.ollama.batchSize,
+    timeoutMs: config.ai.ollama.timeoutMinutes * 60_000,
     host: resolveOllamaHost(config),
   });
 }

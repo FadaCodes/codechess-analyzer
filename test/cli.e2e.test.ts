@@ -2,7 +2,7 @@
  * Criterios F1–F5 de ADR-005 sobre el binario compilado, en un repo git temporal con
  * un proyecto TypeScript sin configuración de CodeChess.
  */
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { execa, execaSync } from "execa";
@@ -109,6 +109,43 @@ describe("codechess (binario compilado)", () => {
     expect(after.exitCode).toBe(0);
     expect(after.stderr).toBe("");
     expect(after.stdout).not.toContain("Sin codechess.config.json");
+  });
+
+  it("con una evaluación de IA y salida en la terminal, también guarda el reporte HTML", async () => {
+    const plain = await cli("review", "HEAD", "--no-eslint");
+    expect(plain.stdout).not.toContain("Reporte HTML");
+
+    const exported = await cli("review", "HEAD", "--no-eslint", "--ai-export", ".codechess/ai/request.json");
+    expect(exported.exitCode).toBe(0);
+    expect(exported.stdout).not.toContain("Reporte HTML");
+    const request = JSON.parse(readFileSync(join(dir, ".codechess/ai/request.json"), "utf8")) as {
+      moves: Array<{ sha: string; plyIds: string[] }>;
+    };
+    const response = {
+      agent: "codex",
+      moves: request.moves.map((m) => ({
+        sha: m.sha,
+        response: {
+          plies: m.plyIds.map((plyId) => ({
+            plyId,
+            natures: ["corrective"],
+            verdict: "Silencia el error del guardado.",
+            bestMove: { gap: "significant", description: "Registrar el error antes de seguir.", code: "" },
+            findings: [],
+          })),
+        },
+      })),
+    };
+    writeFileSync(join(dir, ".codechess/ai/response.json"), JSON.stringify(response));
+
+    const r = await cli("review", "HEAD", "--no-eslint", "--ai-import", ".codechess/ai/response.json");
+    expect(r.exitCode).toBe(0);
+    expect(r.stdout).toContain("REVISIÓN DE PARTIDA");
+    expect(r.stdout).toContain("Reporte HTML (con la evaluación de IA)");
+    const reports = join(dir, ".codechess/reports");
+    const html = readFileSync(join(reports, readdirSync(reports).find((f) => f.endsWith(".html"))!), "utf8");
+    expect(html).toContain("Registrar el error antes de seguir.");
+    rmSync(join(dir, ".codechess"), { recursive: true, force: true });
   });
 
   it("una configuración con el modo por API retirado se explica sin traza", async () => {

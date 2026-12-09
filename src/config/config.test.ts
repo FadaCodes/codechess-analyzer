@@ -151,6 +151,12 @@ describe("configJsonSchema", () => {
     expect(missing).toEqual([]);
   });
 
+  it("ai.ollama.timeoutMinutes: por defecto 10, entre 1 y 60", () => {
+    expect(parseConfig({}, new Set()).config.ai.ollama.timeoutMinutes).toBe(10);
+    expect(() => parseConfig({ ai: { ollama: { timeoutMinutes: 0 } } }, new Set())).toThrow();
+    expect(() => parseConfig({ ai: { ollama: { timeoutMinutes: 61 } } }, new Set())).toThrow();
+  });
+
   it("ai.ollama.batchSize: por defecto 5, entre 1 y 40", () => {
     expect(parseConfig({}, new Set()).config.ai.ollama.batchSize).toBe(5);
     expect(() => parseConfig({ ai: { ollama: { batchSize: 0 } } }, new Set())).toThrow();

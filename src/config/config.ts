@@ -94,6 +94,15 @@ export const ConfigSchema = z
               .max(40)
               .default(5)
               .describe("Jugadas por petición a Ollama. Lotes chicos responden antes y fallan menos; los que fallan se reintentan."),
+            timeoutMinutes: z
+              .number()
+              .int()
+              .min(1)
+              .max(60)
+              .default(10)
+              .describe(
+                "Tiempo máximo por petición a Ollama (cada lote), en minutos. Aparte, si el modelo tarda más de 5 minutos en empezar a responder, la conexión se corta.",
+              ),
           })
           .strict()
           .prefault({})

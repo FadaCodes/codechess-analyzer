@@ -208,6 +208,8 @@ No hace falta configurar nada: `--ai` usa Ollama. Opcionales en `codechess.confi
 - `"ollama": { "numCtx": 16384 }`;
 - `"ollama": { "batchSize": 5 }`: jugadas por petición. Lotes chicos responden antes
   y fallan menos;
+- `"ollama": { "timeoutMinutes": 10 }`: tiempo máximo por petición (cada lote). Aparte,
+  si el modelo tarda más de 5 minutos en empezar a responder, la conexión se corta;
 - `"ollama": { "host": "http://127.0.0.1:11500" }`, si tu Ollama local usa otro
   puerto.
 
@@ -220,9 +222,13 @@ CodeChess avisa antes de enviar código a otra máquina.
 
 ```bash
 npx @fadacode/codechess-analyzer review HEAD --ai --dry-run       # qué se enviaría y cuántos tokens ocupa
-npx @fadacode/codechess-analyzer review HEAD --ai                 # evaluación con el modelo local
-npx @fadacode/codechess-analyzer review HEAD --ai --format html --open
+npx @fadacode/codechess-analyzer review HEAD --ai                 # evaluación con el modelo local (también guarda el HTML)
+npx @fadacode/codechess-analyzer review HEAD --ai --open          # además, abre el HTML en el navegador
 ```
+
+- **Reporte HTML:** con `--ai`, además del reporte en la terminal, CodeChess guarda el
+  HTML en `.codechess/reports/` y te dice la ruta. No hace falta repetir la evaluación
+  para verlo.
 
 - **Progreso:** mientras espera, la terminal muestra en qué está: preparando el
   análisis, enviando cada lote al modelo, el modelo cargando y leyendo el código,

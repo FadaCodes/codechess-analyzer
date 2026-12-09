@@ -154,8 +154,8 @@ describe("OllamaProvider", () => {
     ["EAI_AGAIN", "network", /No se encontró el host/],
     ["UND_ERR_CONNECT_TIMEOUT", "network", /no respondió a la conexión/],
     ["EHOSTUNREACH", "network", /no respondió a la conexión/],
-    ["UND_ERR_HEADERS_TIMEOUT", "timeout", /tardó demasiado/],
-    ["UND_ERR_BODY_TIMEOUT", "timeout", /tardó demasiado/],
+    ["UND_ERR_HEADERS_TIMEOUT", "timeout", /empezar a responder/],
+    ["UND_ERR_BODY_TIMEOUT", "timeout", /dejó de enviar datos/],
     ["ECONNRESET", "network", /cerró la conexión/],
     ["UND_ERR_SOCKET", "network", /cerró la conexión/],
     ["EPROTO", "network", /\(EPROTO\)/],
@@ -168,7 +168,10 @@ describe("OllamaProvider", () => {
   it("nuestro límite de tiempo y un corte del stream también se explican", async () => {
     const slow = fakeFetch(() => Promise.reject(Object.assign(new Error("timeout"), { name: "TimeoutError" })));
     const p1 = new OllamaProvider({ model: "m", numCtx: 16_384, fetchImpl: slow.impl, timeoutMs: 120_000 });
-    await expect(p1.evaluateMove(input)).rejects.toMatchObject({ kind: "timeout", message: expect.stringMatching(/más de 2 minutos/) });
+    await expect(p1.evaluateMove(input)).rejects.toMatchObject({
+      kind: "timeout",
+      message: expect.stringMatching(/más de 2 minutos.*ai\.ollama\.timeoutMinutes/),
+    });
 
     const broken = new ReadableStream<Uint8Array>({
       start(c) {
@@ -251,6 +254,12 @@ describe("fábrica de proveedores", () => {
     expect(opts.provider).toBeInstanceOf(OllamaProvider);
     expect(opts.maxInputTokens).toBe(8192 - 4000);
     expect(makeProvider(config({}), 16)).toBeInstanceOf(OllamaProvider);
+  });
+
+  it("pasa a Ollama el tamaño de lote y el límite de tiempo de la configuración", () => {
+    const p = makeProvider(config({ ollama: { batchSize: 3, timeoutMinutes: 25 } }), 16);
+    expect(p.maxPliesPerRequest).toBe(3);
+    expect((p as unknown as { timeoutMs: number }).timeoutMs).toBe(25 * 60_000);
   });
 
   it("reconoce los hosts locales", () => {
