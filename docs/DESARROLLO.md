@@ -89,9 +89,9 @@ npx @fadacode/codechess-analyzer skill install --global --agent codex --yes
 reinstalar.
 
 ```bash
-npm link                         # en el repo de CodeChess (registra el comando global `codechess`)
-cd ~/otro-proyecto && codechess review HEAD
-npm unlink -g codechess          # para quitarlo
+npm link                         # en el repo de CodeChess (registra el comando global `codechess-analyzer`)
+cd ~/otro-proyecto && codechess-analyzer review HEAD
+npm unlink -g @fadacode/codechess-analyzer  # para quitarlo
 ```
 
 ## La skill genérica (`codechess-review`)

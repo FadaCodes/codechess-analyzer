@@ -28,6 +28,16 @@ código de tu repositorio.
 igual que lo haría `npm run lint`. En un repositorio en el que no confías, usa
 `--no-eslint`.
 
+CodeChess funciona sin configuración. Para crear `codechess.config.json` en la raíz
+del repositorio con todas las opciones y sus valores por defecto:
+
+```bash
+npx @fadacode/codechess-analyzer init            # no sobrescribe; --force para reemplazarlo
+```
+
+Tu editor explica cada opción al pasar el cursor (el archivo trae `$schema`), y la
+tabla completa está en el README («Configuración»).
+
 Para ver qué opciones de IA tienes en tu equipo:
 
 ```bash
@@ -196,6 +206,8 @@ No hace falta configurar nada: `--ai` usa Ollama. Opcionales en `codechess.confi
 (dentro de `"ai"`):
 - `"model": "qwen2.5-coder:14b"`;
 - `"ollama": { "numCtx": 16384 }`;
+- `"ollama": { "batchSize": 5 }`: jugadas por petición. Lotes chicos responden antes
+  y fallan menos;
 - `"ollama": { "host": "http://127.0.0.1:11500" }`, si tu Ollama local usa otro
   puerto.
 
@@ -212,10 +224,20 @@ npx @fadacode/codechess-analyzer review HEAD --ai                 # evaluación 
 npx @fadacode/codechess-analyzer review HEAD --ai --format html --open
 ```
 
+- **Progreso:** mientras espera, la terminal muestra en qué está: preparando el
+  análisis, enviando cada lote al modelo, el modelo cargando y leyendo el código,
+  generando la evaluación (con los tokens recibidos) y validando la respuesta. Al
+  terminar cada commit deja una línea con lo evaluado y el tiempo. En CI, o con la
+  salida redirigida, solo aparecen esas líneas finales.
 - **Tiempo:** cuenta con 1–2 minutos por commit con un modelo de 7B en una laptop,
-  y más con modelos grandes.
-- **Si algo falla:** CodeChess te dice si Ollama no está corriendo o qué
-  `ollama pull` ejecutar.
+  y más con modelos grandes. La primera petición también carga el modelo en memoria.
+- **Reintentos:** si el modelo devuelve una respuesta inválida o cortada, CodeChess
+  parte el lote en dos y, para una sola jugada, lo intenta otra vez variando la
+  generación. Un error del servidor se repite una vez. Lo que siga fallando se
+  informa por jugada, y el resto de la revisión se conserva.
+- **Si algo falla:** CodeChess te dice la causa concreta: Ollama no está corriendo, el
+  host no existe o no responde, el modelo tardó demasiado (prueba uno más chico o un
+  `batchSize` menor), Ollama cortó la conexión o qué `ollama pull` ejecutar.
 - **Calidad:** los modelos locales chicos son menos precisos que un agente de código con un modelo grande.
 
 ## 6. Activar la IA en CI o en un hook

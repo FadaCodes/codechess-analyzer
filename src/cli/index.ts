@@ -19,10 +19,12 @@ import { gameJsonSchema } from "../core/schema.js";
 import type { PolicyMode } from "../core/evaluate.js";
 import { evaluateCorpus, type Ratio } from "../eval/corpus.js";
 import { extractCandidates } from "../eval/extract.js";
-import { GitError, resolveGame } from "../git/repo.js";
+import { GitError, repoRoot, resolveGame } from "../git/repo.js";
 import { AgentArgError, detectAgents } from "../skill/agents.js";
 import { SKILL_NAME, SkillError, skillStatus } from "../skill/install.js";
 import { registerSkillCommands, skillLocations } from "./skill-commands.js";
+import { InitError, writeInitialConfig } from "./init.js";
+import { createProgress } from "./progress.js";
 import { OutputError, writeOutput } from "./output.js";
 import { parseGameSpec, UsageError } from "./game-spec.js";
 import type { RawPly } from "../plies/build-plies.js";
@@ -31,6 +33,7 @@ import { renderPretty } from "../report/pretty.js";
 import { terminalSafe as safe } from "../report/terminal.js";
 import { ALL_RULE_IDS, BUILTIN_RULES, CORR_FIX_RULE_ID } from "../rules/index.js";
 import { CLASSIFICATION_LABEL } from "../report/labels.js";
+import { PACKAGE_NAME } from "../package-info.js";
 
 // Windows busca los ejecutables primero en la carpeta actual: un `git.exe` dentro de un repo
 // ajeno se ejecutaría en lugar del git real. Esta variable hace que solo se busque en PATH.
@@ -106,7 +109,12 @@ function printAiReport(ai: AiReport, showPrompt: boolean): void {
         ? `${m.usage.input} tokens de entrada, ${m.usage.output} de salida · sin costo (local)`
         : `~${m.estimate.inputTokens} tokens de entrada`;
     const mismatch = m.stats?.unknownPlies ? pc.yellow(` · ${m.stats.unknownPlies} jugada(s) de la respuesta no coinciden con el código actual`) : "";
-    out(`  ${head}${omitted}${red} · ${usage}${mismatch}`);
+    const retried = m.retries ? pc.dim(` · ${m.retries} petición(es) de reintento`) : "";
+    out(`  ${head}${omitted}${red} · ${usage}${mismatch}${retried}`);
+    if (m.failedPlies?.length) {
+      const reasons = [...new Set(m.failedPlies.map((f) => safe(f.reason)))].join(" / ");
+      out(pc.yellow(`    ${m.failedPlies.length} jugada(s) sin evaluación de IA tras reintentar: ${reasons}`));
+    }
     if (showPrompt && m.input.plies.length > 0) {
       out(pc.dim(`──── mensaje para ${m.sha.slice(0, 7)} ────`));
       out(safe(renderUserPrompt(m.input)));
@@ -168,6 +176,17 @@ function defaultReportPath(root: string, head: string): string {
 }
 
 async function review(target: string | undefined, opts: ReviewOptions): Promise<void> {
+  const progress = createProgress();
+  try {
+    await reviewWithProgress(target, opts, progress);
+  } finally {
+    progress.stop();
+  }
+}
+
+async function reviewWithProgress(target: string | undefined, opts: ReviewOptions, progress: ReturnType<typeof createProgress>): Promise<void> {
+  // El spinner empieza con el análisis (evento "prepare"): los avisos de configuración y de
+  // destino de la IA ya se imprimieron y no se mezclan con él.
   const raw = await resolveGame(process.cwd(), parseGameSpec(target, opts.staged));
   const { config, path: configPath, warnings: configWarnings } = loadConfig(raw.root, ALL_RULE_IDS);
   for (const w of configWarnings) console.error(pc.yellow(`aviso: ${safe(w)}`));
@@ -194,6 +213,7 @@ async function review(target: string | undefined, opts: ReviewOptions): Promise<
         : makeAiOptions(config, { dryRun: opts.dryRun });
 
   if (raw.moves.every((m) => m.files.length === 0)) {
+    progress.stop();
     const hint =
       raw.head === "STAGED"
         ? "No hay cambios en stage. Prueba `git add <archivos>`, `npx @fadacode/codechess-analyzer review HEAD` o `npx @fadacode/codechess-analyzer review main..HEAD`."
@@ -211,7 +231,9 @@ async function review(target: string | undefined, opts: ReviewOptions): Promise<
     eslint: opts.eslint,
     withViews: format === "html",
     ...(ai ? { ai } : {}),
+    onProgress: progress.handle,
   });
+  progress.stop();
   for (const w of warnings) console.error(pc.yellow(`aviso: ${safe(w)}`));
   for (const e of errors) console.error(pc.dim(`aviso interno: ${safe(e)}`));
 
@@ -240,11 +262,15 @@ async function review(target: string | undefined, opts: ReviewOptions): Promise<
     if (opts.open) await openFile(out);
   } else {
     console.log(renderPretty(game, { mode, verbose: opts.verbose, ruleTitles, integrations }));
-    if (configPath === null) console.log(pc.dim("Sin codechess.config.json: se usan los valores por defecto."));
+    if (configPath === null) {
+      console.log(
+        pc.dim(`Sin codechess.config.json: se usan los valores por defecto. Para crearlo con todas las opciones: npx ${PACKAGE_NAME} init`),
+      );
+    }
   }
   if (aiReport) printAiReport(aiReport, opts.showPrompt);
-  // Si se pidió la IA explícitamente (--ai) y Ollama no responde o falta el modelo, se informa con código 2.
-  if (opts.ai && !opts.dryRun && aiReport?.moves.some((m) => m.error?.kind === "network" || m.error?.kind === "not-found")) {
+  // Si se pidió la IA explícitamente (--ai) y Ollama no responde, tarda demasiado o falta el modelo, se informa con código 2.
+  if (opts.ai && !opts.dryRun && aiReport?.moves.some((m) => m.error?.kind === "network" || m.error?.kind === "timeout" || m.error?.kind === "not-found")) {
     process.exitCode = 2;
   }
   if (game.verdict === "block") process.exitCode = 1;
@@ -377,12 +403,30 @@ program
   )
   .option("-v, --verbose", "mostrar también las jugadas neutras y la evidencia de las positivas", false)
   .option("--no-eslint", "no ejecutar el ESLint del proyecto")
-  .option("--ai", "evaluar también con IA usando un modelo local de Ollama (ver codechess ai doctor)", false)
+  .option("--ai", "evaluar también con IA usando un modelo local de Ollama (ver ai doctor)", false)
   .option("--dry-run", "con IA: mostrar qué se enviaría y cuántos tokens ocupa, sin enviar nada", false)
   .option("--show-prompt", "con IA: imprimir el prompt completo", false)
   .option("--ai-export <archivo>", "preparar la solicitud de IA para tu agente de código (no envía nada)")
   .option("--ai-import <archivo>", "aplicar la respuesta de IA escrita por tu agente de código")
   .action(review);
+
+program
+  .command("init")
+  .description("Crea codechess.config.json en la raíz del repositorio con todas las opciones y sus valores por defecto.")
+  .option("--force", "reemplazar el archivo si ya existe", false)
+  .action(async (opts: { force: boolean }) => {
+    const root = await repoRoot(process.cwd());
+    const { path, replaced } = writeInitialConfig(root, { force: opts.force, version });
+    const shown = relative(process.cwd(), path);
+    console.log(`♟ ${replaced ? "Reemplazado" : "Creado"} ${pc.bold(shown && !shown.startsWith("..") ? shown : path)} con la configuración por defecto.`);
+    console.log("  Ajusta lo que necesites; lo que dejes igual se comporta como sin el archivo.");
+    console.log(`  Cada opción se explica en tu editor al pasar el cursor (gracias a ${pc.cyan("$schema")}) y en el README:`);
+    console.log(pc.dim(`  https://github.com/FadaCodes/codechess-analyzer#configuraci%C3%B3n-opcional`));
+    console.log(
+      `  Para IA con Ollama puedes añadir ${pc.cyan('"model"')} dentro de ${pc.cyan('"ai"')} (por defecto, el recomendado por ${pc.cyan(`npx ${PACKAGE_NAME} ai doctor`)}).`,
+    );
+    console.log(pc.dim("  Inclúyelo en git para que tu equipo y la CI usen la misma configuración."));
+  });
 
 program
   .command("plies", { hidden: true })
@@ -523,7 +567,7 @@ aiCommand
       }
       const has = d.ollama.models.some((m) => m === r.model || m === `${r.model}:latest`);
       if (!has) console.log(`   Descarga el modelo: ${pc.cyan(`ollama pull ${r.model}`)}`);
-      console.log(`   Úsalo con ${pc.cyan("npx @fadacode/codechess-analyzer review --ai")} (o fija otro modelo con ${pc.cyan('"ai": { "model": "…" }')} en codechess.config.json).`);
+      console.log(`   Úsalo con ${pc.cyan("npx @fadacode/codechess-analyzer review --ai")} (o fija otro modelo con ${pc.cyan('"ai": { "model": "…" }')} en codechess.config.json; créalo con ${pc.cyan(`npx ${PACKAGE_NAME} init`)}).`);
     }
     console.log(pc.dim("   Referencia por memoria: " + LOCAL_MODEL_TIERS.slice().reverse().map((t) => `${t.minGb}+ GB → ${t.model}`).join(" · ")));
   });
@@ -537,7 +581,8 @@ program.parseAsync().catch((err: unknown) => {
     err instanceof AgentArgError ||
     err instanceof SkillError ||
     err instanceof UsageError ||
-    err instanceof OutputError
+    err instanceof OutputError ||
+    err instanceof InitError
   ) {
     console.error(pc.red(safe(err.message)));
     process.exitCode = 2;

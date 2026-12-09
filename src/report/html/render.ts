@@ -109,7 +109,7 @@ export function renderHtml(input: HtmlReportInput): string {
 </head>
 <body>
 <main id="app"></main>
-<noscript><p style="padding:24px">Este reporte necesita JavaScript para mostrar la revisión animada. Usa <code>codechess review --format json</code> si no puedes habilitarlo.</p></noscript>
+<noscript><p style="padding:24px">Este reporte necesita JavaScript para mostrar la revisión animada. Usa <code>npx @fadacode/codechess-analyzer review --format json</code> si no puedes habilitarlo.</p></noscript>
 <script type="application/json" id="cc-data">${safeJson(data)}</script>
 <script>${CLIENT_SCRIPT}</script>
 </body>

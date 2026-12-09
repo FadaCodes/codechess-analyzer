@@ -6,15 +6,15 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { execaSync } from "execa";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { analyzeGame } from "../analysis/analyze.js";
+import { type AnalysisProgress, analyzeGame } from "../analysis/analyze.js";
 import { classifyPly } from "../core/evaluate.js";
 import type { AnalysisFinding, Move, Ply } from "../core/schema.js";
 import { resolveGame } from "../git/repo.js";
 import { collectFile } from "../plies/collect.js";
-import { buildMoveInput, formatRows, redactFlaggedRows, redactSecrets, REDACTED, renderUserPrompt } from "./context.js";
+import { type AiMoveInput, buildMoveInput, formatRows, redactFlaggedRows, redactSecrets, REDACTED, renderUserPrompt } from "./context.js";
 import { AI_LIMITS, mergeAi } from "./merge.js";
 import { SYSTEM_PROMPT } from "./prompt.js";
-import { AiError, type AiMoveResult, type AiProvider } from "./provider.js";
+import { type AiCallHooks, AiError, type AiMoveResult, type AiProvider } from "./provider.js";
 import type { AiResponse } from "./schema.js";
 
 // ---------------------------------------------------------------------------
@@ -396,3 +396,145 @@ describe("analyzeGame con IA", () => {
     expect(warnings.some((w) => w.includes("Ollama no responde"))).toBe(true);
   });
 });
+
+// ---------------------------------------------------------------------------
+// lotes y reintentos (solo proveedores con maxPliesPerRequest, como Ollama)
+// ---------------------------------------------------------------------------
+
+describe("analyzeGame con IA en lotes", () => {
+  let dir: string;
+  const git = (...args: string[]) => execaSync("git", ["-c", "user.name=T", "-c", "user.email=t@example.com", ...args], { cwd: dir });
+  const fns = (prefix: string, n: number, body: string) =>
+    Array.from({ length: n }, (_, i) => `export function ${prefix}${i + 1}(x: number) {\n  return ${body};\n}\n`).join("\n");
+
+  beforeAll(() => {
+    dir = mkdtempSync(join(tmpdir(), "codechess-batch-"));
+    mkdirSync(join(dir, "src"));
+    git("init", "-q", "-b", "main");
+    writeFileSync(join(dir, "src/a.ts"), `import { y } from "./y";\n\n${fns("a", 7, "x")}`);
+    writeFileSync(join(dir, "src/b.ts"), `import { z } from "./z";\n\n${fns("b", 5, "x")}`);
+    git("add", "-A");
+    git("commit", "-qm", "feat: base");
+    writeFileSync(join(dir, "src/a.ts"), `import { y } from "./y";\n\n${fns("a", 7, "x + 1")}`);
+    writeFileSync(join(dir, "src/b.ts"), `import { z } from "./z";\n\n${fns("b", 5, "x * 2")}`);
+    git("add", "-A");
+  });
+  afterAll(() => rmSync(dir, { recursive: true, force: true }));
+
+  type Handler = (input: AiMoveInput, attempt: number) => AiError | null;
+  class ScriptedProvider implements AiProvider {
+    readonly name = "scripted";
+    readonly model = "m";
+    readonly billing = "local" as const;
+    calls: Array<{ plies: string[]; imports: string[]; attempt: number }> = [];
+    constructor(
+      readonly maxPliesPerRequest: number | undefined,
+      private readonly handler: Handler = () => null,
+    ) {}
+    async evaluateMove(input: AiMoveInput, hooks: AiCallHooks = {}): Promise<AiMoveResult> {
+      const attempt = hooks.attempt ?? 0;
+      this.calls.push({ plies: input.plies.map((p) => p.plyId), imports: input.imports.map((i) => i.filePath), attempt });
+      hooks.onProgress?.({ type: "waiting" });
+      const err = this.handler(input, attempt);
+      if (err) throw err;
+      hooks.onProgress?.({ type: "validating" });
+      return {
+        response: { plies: input.plies.map((p) => aiPly(p.plyId, { bestMove: { gap: "minor", description: "d", code: "" } })) },
+        usage: { input: 10, output: 5 },
+      };
+    }
+  }
+  const run = async (provider: AiProvider) => {
+    const events: AnalysisProgress[] = [];
+    const result = await analyzeGame(await resolveGame(dir, { kind: "staged" }), {
+      mode: "advisory" as const,
+      eslint: false,
+      ai: { provider, dryRun: false, maxInputTokens: 30_000, excluded: () => false, retryDelayMs: 0 },
+      onProgress: (e) => events.push(e),
+    });
+    const evaluated = result.game.moves[0]!.plies.filter((p) => p.bestMove !== undefined).length;
+    return { ...result, events, evaluated, report: result.ai!.moves[0]! };
+  };
+  const invalid = () => new AiError("invalid-output", "La respuesta del modelo local no cumple el formato esperado.");
+
+  it("12 jugadas con lotes de 5 → 3 peticiones, cada una con los imports de sus archivos", async () => {
+    const provider = new ScriptedProvider(5);
+    const { evaluated, report, events, ai } = await run(provider);
+    expect(provider.calls.map((c) => c.plies.length)).toEqual([5, 5, 2]);
+    for (const c of provider.calls) {
+      const files = new Set(c.plies.map((id) => id.split("#")[0]));
+      expect(new Set(c.imports)).toEqual(files);
+    }
+    expect(evaluated).toBe(12);
+    expect(report.retries).toBeUndefined();
+    expect(report.failedPlies).toBeUndefined();
+    expect(ai?.usage).toEqual({ input: 30, output: 15 });
+    expect(events.filter((e) => e.type === "ai-batch").map((e) => (e.type === "ai-batch" ? `${e.batch}/${e.batches}` : ""))).toEqual(["1/3", "2/3", "3/3"]);
+    expect(events.find((e) => e.type === "ai-done")).toMatchObject({ plies: 12, failed: 0, retries: 0 });
+  });
+
+  it("sin maxPliesPerRequest (agente de código) no divide el movimiento", async () => {
+    const provider = new ScriptedProvider(undefined);
+    const { evaluated } = await run(provider);
+    expect(provider.calls.map((c) => c.plies.length)).toEqual([12]);
+    expect(evaluated).toBe(12);
+  });
+
+  it("un lote con respuesta inválida se parte en dos y la revisión queda completa", async () => {
+    const provider = new ScriptedProvider(4, (input) => (input.plies.length > 2 ? invalid() : null));
+    const { evaluated, report, events } = await run(provider);
+    expect(evaluated).toBe(12);
+    expect(provider.calls).toHaveLength(9);
+    expect(report.retries).toBe(6);
+    expect(report.failedPlies).toBeUndefined();
+    expect(events.some((e) => e.type === "ai-batch" && e.retry === "split")).toBe(true);
+  });
+
+  it("una jugada que falla una vez se repite variando la generación", async () => {
+    const provider = new ScriptedProvider(1, (input, attempt) => (input.plies[0]!.plyId === "src/a.ts#a3" && attempt === 0 ? invalid() : null));
+    const { evaluated, report } = await run(provider);
+    expect(provider.calls.filter((c) => c.plies[0] === "src/a.ts#a3").map((c) => c.attempt)).toEqual([0, 1]);
+    expect(evaluated).toBe(12);
+    expect(report.retries).toBe(1);
+  });
+
+  it("una jugada que siempre falla queda informada y las demás se conservan", async () => {
+    const provider = new ScriptedProvider(5, (input) => (input.plies.some((p) => p.plyId === "src/b.ts#b2") ? invalid() : null));
+    const { evaluated, report, events } = await run(provider);
+    expect(evaluated).toBe(11);
+    expect(report.failedPlies).toEqual([{ plyId: "src/b.ts#b2", reason: expect.stringMatching(/formato/) }]);
+    expect(report.error).toBeUndefined();
+    expect(events.find((e) => e.type === "ai-done")).toMatchObject({ failed: 1 });
+  });
+
+  it("un error del servidor se repite una vez", async () => {
+    let failedOnce = false;
+    const provider = new ScriptedProvider(12, () => {
+      if (failedOnce) return null;
+      failedOnce = true;
+      return new AiError("api", "Ollama respondió 500: model runner has unexpectedly stopped");
+    });
+    const { evaluated, report, events } = await run(provider);
+    expect(provider.calls).toHaveLength(2);
+    expect(evaluated).toBe(12);
+    expect(report.retries).toBe(1);
+    expect(events.some((e) => e.type === "ai-batch" && e.retry === "repeat")).toBe(true);
+  });
+
+  it.each(["timeout", "network", "not-found"] as const)("%s no se reintenta y corta la IA", async (kind) => {
+    const provider = new ScriptedProvider(5, () => new AiError(kind, "falla"));
+    const { evaluated, report } = await run(provider);
+    expect(provider.calls).toHaveLength(1);
+    expect(evaluated).toBe(0);
+    expect(report.error?.kind).toBe(kind);
+  });
+
+  it("si todo falla, respeta el tope de reintentos y el movimiento queda con error", async () => {
+    const provider = new ScriptedProvider(5, () => invalid());
+    const { evaluated, report } = await run(provider);
+    expect(evaluated).toBe(0);
+    expect(report.error?.kind).toBe("invalid-output");
+    expect(provider.calls.length).toBeLessThanOrEqual(3 + 2 * 12);
+  });
+});
+

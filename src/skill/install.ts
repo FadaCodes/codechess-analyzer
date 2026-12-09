@@ -12,6 +12,7 @@ import { homedir } from "node:os";
 import { join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { AGENTS, type AgentId, type AgentInfo, agentInfo } from "./agents.js";
+import { PACKAGE_NAME } from "../package-info.js";
 
 export const SKILL_NAME = "codechess-review";
 
@@ -50,7 +51,7 @@ function packageVersion(): string {
     const path = fileURLToPath(new URL(rel, import.meta.url));
     if (!existsSync(path)) continue;
     const pkg = JSON.parse(readFileSync(path, "utf8")) as { name?: string; version?: string };
-    if (pkg.name === "@fadacode/codechess-analyzer" && pkg.version) return pkg.version;
+    if (pkg.name === PACKAGE_NAME && pkg.version) return pkg.version;
   }
   throw new Error("No se encontró el package.json de CodeChess. Reinstala CodeChess.");
 }

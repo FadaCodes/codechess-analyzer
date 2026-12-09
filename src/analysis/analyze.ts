@@ -23,9 +23,10 @@ import type { LintMessage, RuleDefinition } from "../rules/types.js";
 import { isTestFile } from "../rules/util.js";
 import { type AiMoveInput, buildMoveInput } from "../ai/context.js";
 import { addUsage, EMPTY_USAGE, estimateTokens, type TokenUsage } from "../ai/tokens.js";
+import type { AiResponse } from "../ai/schema.js";
 import { mergeAi, type MergeStats } from "../ai/merge.js";
 import { SYSTEM_PROMPT } from "../ai/prompt.js";
-import { type AiBilling, AiError, type AiProvider, FATAL_AI_ERRORS } from "../ai/provider.js";
+import { type AiBilling, type AiCallEvent, AiError, type AiProvider, FATAL_AI_ERRORS } from "../ai/provider.js";
 import { parseSource } from "../plies/build-plies.js";
 import { impactOf } from "./impact.js";
 import { runRules } from "./engine.js";
@@ -55,7 +56,30 @@ export interface AnalyzeOptions {
   withViews?: boolean;
   /** Evaluación con IA (ADR-008). */
   ai?: AiOptions;
+  /** Avisa de cada fase del análisis, para mostrar el progreso (no afecta el resultado). */
+  onProgress?: (event: AnalysisProgress) => void;
 }
+
+/** Posición de un movimiento en la partida (1..total). */
+interface MovePosition {
+  index: number;
+  total: number;
+}
+
+export type AnalysisProgress =
+  | { type: "prepare" }
+  | ({ type: "move-start"; sha: string } & MovePosition)
+  | ({ type: "ai-start"; sha: string; plies: number; batches: number; model: string } & MovePosition)
+  | ({
+      type: "ai-batch";
+      batch: number;
+      batches: number;
+      plies: number;
+      /** Por qué se repite: el lote se partió, se varía la generación o se repite tras un error. */
+      retry?: "split" | "variation" | "repeat";
+    } & MovePosition)
+  | ({ type: "ai-call"; event: AiCallEvent } & MovePosition)
+  | ({ type: "ai-done"; sha: string; plies: number; failed: number; retries: number; ms: number; error?: string } & MovePosition);
 
 export interface AiOptions {
   provider: AiProvider;
@@ -64,6 +88,8 @@ export interface AiOptions {
   maxInputTokens: number;
   /** Rutas que nunca se envían (ai.exclude + sensibles por defecto). */
   excluded: (path: string) => boolean;
+  /** Espera antes de repetir un lote tras un error del servidor (por defecto, 2 s). */
+  retryDelayMs?: number;
 }
 
 export interface AiMoveReport {
@@ -73,6 +99,10 @@ export interface AiMoveReport {
   usage?: TokenUsage;
   stats?: MergeStats;
   error?: { kind: string; message: string };
+  /** Peticiones extra para completar la evaluación (lotes partidos o repetidos). */
+  retries?: number;
+  /** Jugadas que siguieron sin evaluación de IA tras los reintentos. */
+  failedPlies?: Array<{ plyId: string; reason: string }>;
 }
 
 export interface AiReport {
@@ -99,8 +129,106 @@ export interface AnalysisResult {
   ai?: AiReport;
 }
 
+/** Subconjunto de la solicitud con solo esas jugadas y los imports de sus archivos. */
+function subInput(input: AiMoveInput, plies: AiMoveInput["plies"]): AiMoveInput {
+  const files = new Set(plies.map((p) => p.filePath));
+  return { ...input, plies, imports: input.imports.filter((i) => files.has(i.filePath)) };
+}
+
+function chunk<T>(items: readonly T[], size: number): T[][] {
+  const out: T[][] = [];
+  for (let i = 0; i < items.length; i += size) out.push(items.slice(i, i + size));
+  return out;
+}
+
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+interface PendingBatch {
+  input: AiMoveInput;
+  attempt: number;
+  repeated: boolean;
+  retry?: "split" | "variation" | "repeat";
+}
+
+/**
+ * Pide la evaluación de un movimiento. Si el proveedor tiene un máximo de jugadas por
+ * petición, las envía en lotes y reintenta los que fallan: un lote con respuesta inválida
+ * o cortada se parte en dos; una sola jugada se repite variando la generación; un error
+ * del servidor se repite una vez. Con temperatura 0, repetir lo mismo daría lo mismo.
+ */
+async function requestEvaluation(
+  input: AiMoveInput,
+  ai: AiOptions,
+  emit: (event: AnalysisProgress) => void,
+  pos: MovePosition,
+): Promise<{ response: AiResponse; usage: TokenUsage; retries: number; failed: Array<{ plyId: string; reason: string }> }> {
+  const size = ai.provider.maxPliesPerRequest;
+  if (size === undefined) {
+    emit({ type: "ai-batch", ...pos, batch: 1, batches: 1, plies: input.plies.length });
+    const r = await ai.provider.evaluateMove(input, { onProgress: (event) => emit({ type: "ai-call", ...pos, event }) });
+    return { ...r, retries: 0, failed: [] };
+  }
+  const queue: PendingBatch[] = chunk(input.plies, size).map((plies) => ({ input: subInput(input, plies), attempt: 0, repeated: false }));
+  const maxRetries = 2 * input.plies.length;
+  const plies: AiResponse["plies"] = [];
+  const failed: Array<{ plyId: string; reason: string }> = [];
+  let usage = EMPTY_USAGE;
+  let retries = 0;
+  let batches = queue.length;
+  let batch = 0;
+  let lastError: AiError | undefined;
+  while (queue.length > 0) {
+    const item = queue.shift()!;
+    batch++;
+    emit({ type: "ai-batch", ...pos, batch, batches, plies: item.input.plies.length, ...(item.retry ? { retry: item.retry } : {}) });
+    try {
+      // codechess-ignore-next-line PERF-AWAIT-001: secuencial a propósito, un modelo local atiende de a una solicitud
+      const r = await ai.provider.evaluateMove(item.input, {
+        attempt: item.attempt,
+        onProgress: (event) => emit({ type: "ai-call", ...pos, event }),
+      });
+      plies.push(...r.response.plies);
+      usage = addUsage(usage, r.usage);
+      continue;
+    } catch (err) {
+      if (!(err instanceof AiError) || FATAL_AI_ERRORS.has(err.kind)) throw err;
+      lastError = err;
+      const badOutput = err.kind === "invalid-output" || err.kind === "truncated";
+      // `retries` cuenta peticiones extra: partir un lote cuesta dos, repetirlo una.
+      const canRetry = (extra: number) => retries + extra <= maxRetries;
+      if (canRetry(2) && badOutput && item.input.plies.length > 1) {
+        const half = Math.ceil(item.input.plies.length / 2);
+        const parts = [item.input.plies.slice(0, half), item.input.plies.slice(half)];
+        queue.unshift(...parts.map((p) => ({ input: subInput(input, p), attempt: 0, repeated: false, retry: "split" as const })));
+        batches += 2;
+        retries += 2;
+      } else if (canRetry(1) && badOutput && item.attempt === 0) {
+        queue.unshift({ ...item, attempt: 1, retry: "variation" });
+        batches++;
+        retries++;
+      } else if (canRetry(1) && err.kind === "api" && !item.repeated) {
+        // codechess-ignore-next-line PERF-AWAIT-001: espera deliberada antes de repetir
+        await sleep(ai.retryDelayMs ?? 2_000);
+        queue.unshift({ ...item, repeated: true, retry: "repeat" });
+        batches++;
+        retries++;
+      } else {
+        failed.push(...item.input.plies.map((p) => ({ plyId: p.plyId, reason: err.message })));
+      }
+    }
+  }
+  // Si ninguna jugada se pudo evaluar, el movimiento falla como antes (con el último error).
+  if (plies.length === 0 && lastError) throw lastError;
+  return { response: { plies }, usage, retries, failed };
+}
+
 /** Ejecuta la IA sobre un movimiento ya evaluado y fusiona el resultado. */
-export async function evaluateMoveWithAi(collected: CollectedMove, move: Move, ai: AiOptions): Promise<{ move: Move; report: AiMoveReport }> {
+export async function evaluateMoveWithAi(
+  collected: CollectedMove,
+  move: Move,
+  ai: AiOptions,
+  progress: { emit?: (event: AnalysisProgress) => void; index?: number; total?: number } = {},
+): Promise<{ move: Move; report: AiMoveReport }> {
   const systemTokens = estimateTokens(SYSTEM_PROMPT);
   const input = buildMoveInput(collected, move, {
     maxInputTokens: ai.maxInputTokens,
@@ -121,7 +249,35 @@ export async function evaluateMoveWithAi(collected: CollectedMove, move: Move, a
     return views.get(path)!;
   };
 
-  const result = await ai.provider.evaluateMove(input);
+  const emit = progress.emit ?? (() => {});
+  const pos = { index: progress.index ?? 1, total: progress.total ?? 1 };
+  const size = ai.provider.maxPliesPerRequest;
+  emit({
+    type: "ai-start",
+    ...pos,
+    sha: move.sha,
+    plies: input.plies.length,
+    batches: size === undefined ? 1 : Math.ceil(input.plies.length / size),
+    model: ai.provider.model,
+  });
+  const started = Date.now();
+  let result: Awaited<ReturnType<typeof requestEvaluation>>;
+  try {
+    result = await requestEvaluation(input, ai, emit, pos);
+  } catch (err) {
+    const message = err instanceof Error ? err.message : String(err);
+    emit({ type: "ai-done", ...pos, sha: move.sha, plies: input.plies.length, failed: input.plies.length, retries: 0, ms: Date.now() - started, error: message });
+    throw err;
+  }
+  emit({
+    type: "ai-done",
+    ...pos,
+    sha: move.sha,
+    plies: input.plies.length,
+    failed: result.failed.length,
+    retries: result.retries,
+    ms: Date.now() - started,
+  });
   const merged = mergeAi(move, result.response, {
     impactOf: (ply) => {
       const sf = viewOf(ply.filePath);
@@ -131,7 +287,13 @@ export async function evaluateMoveWithAi(collected: CollectedMove, move: Move, a
   });
   return {
     move: merged.move,
-    report: { ...report, usage: result.usage, stats: merged.stats },
+    report: {
+      ...report,
+      usage: result.usage,
+      stats: merged.stats,
+      ...(result.retries > 0 ? { retries: result.retries } : {}),
+      ...(result.failed.length > 0 ? { failedPlies: result.failed } : {}),
+    },
   };
 }
 
@@ -270,6 +432,7 @@ export async function analyzeGame(raw: RawGame, opts: AnalyzeOptions): Promise<A
     rawMoves = rawMoves.slice(-limits.maxMovesPerGame);
   }
 
+  opts.onProgress?.({ type: "prepare" });
   const collected = await collectPlies({ ...raw, moves: rawMoves }, opts.pathFilter);
   const rules = opts.rules ?? BUILTIN_RULES;
   const ruleIds = new Set(rules.map((r) => r.id));
@@ -291,7 +454,11 @@ export async function analyzeGame(raw: RawGame, opts: AnalyzeOptions): Promise<A
   const aiMoves: AiMoveReport[] = [];
   let aiDisabled = false;
   // Secuencial a propósito: la fábrica de tipos reutiliza el programa del movimiento anterior.
+  const emit = opts.onProgress ?? (() => {});
+  let index = 0;
   for (const c of collected) {
+    index++;
+    emit({ type: "move-start", index, total: collected.length, sha: c.sha });
     skipped.set(c.sha, c.skipped);
     let lint: Map<string, LintMessage[]> | undefined;
     if (runner) {
@@ -307,7 +474,7 @@ export async function analyzeGame(raw: RawGame, opts: AnalyzeOptions): Promise<A
     if (opts.ai && !aiDisabled) {
       try {
         // codechess-ignore-next-line PERF-AWAIT-001: secuencial a propósito, un modelo local atiende de a una solicitud
-        const ai = await evaluateMoveWithAi(c, r.move, opts.ai);
+        const ai = await evaluateMoveWithAi(c, r.move, opts.ai, { emit, index, total: collected.length });
         r.move = ai.move;
         aiMoves.push(ai.report);
       } catch (err) {

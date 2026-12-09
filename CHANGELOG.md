@@ -7,6 +7,35 @@ menor puede incluir cambios incompatibles; se indican siempre aquí.
 
 ## [Sin publicar]
 
+## [0.3.0]
+
+### Añadido
+
+- `codechess-analyzer init`: crea `codechess.config.json` en la raíz del repositorio con
+  todas las opciones y sus valores por defecto. No sobrescribe un archivo existente
+  (`--force` lo reemplaza) y nunca escribe a través de un enlace simbólico. El `$schema`
+  apunta a la copia instalada en el proyecto si existe, o a unpkg con la versión fijada.
+- El JSON Schema de la configuración describe cada opción: el editor la explica al pasar
+  el cursor.
+- Progreso en la terminal durante `review`: preparación, análisis de cada movimiento y,
+  con `--ai`, cada fase de la petición al modelo (enviando, cargando y leyendo,
+  generando con los tokens recibidos, validando), con el tiempo transcurrido. Va a
+  stderr; en CI o con la salida redirigida solo quedan las líneas finales de la IA.
+- `ai.ollama.batchSize` (por defecto 5): las jugadas se envían a Ollama en lotes.
+- Reintentos con Ollama: un lote con respuesta inválida o cortada se parte en dos; una
+  sola jugada se repite variando la generación; un error del servidor se repite una
+  vez. Lo que siga fallando se informa por jugada y el resto se conserva.
+
+### Cambiado
+
+- Ollama responde en streaming. Antes, un modelo lento podía superar la espera de 5
+  minutos de `fetch` y el error decía, sin razón, que Ollama no estaba corriendo.
+- Los errores de conexión con Ollama dicen la causa concreta: no está corriendo, el
+  host no existe o no responde, el modelo tardó demasiado o se cortó la conexión.
+  "Tardó demasiado" también sale con código 2 y detiene la IA para el resto de la
+  partida.
+- Sin `codechess.config.json`, `review` sugiere `init`.
+
 ## [0.2.0]
 
 ### Cambiado (incompatible)
@@ -67,6 +96,7 @@ Primera versión pública.
 - El texto que viene del repositorio o de la configuración se limpia de secuencias
   de control antes de mostrarse en la terminal.
 
-[Sin publicar]: https://github.com/FadaCodes/codechess-analyzer/compare/v0.2.0...HEAD
+[Sin publicar]: https://github.com/FadaCodes/codechess-analyzer/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/FadaCodes/codechess-analyzer/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/FadaCodes/codechess-analyzer/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/FadaCodes/codechess-analyzer/releases/tag/v0.1.0

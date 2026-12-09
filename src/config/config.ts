@@ -22,62 +22,114 @@ export const DEFAULT_EXCLUDE = [
   "**/*.generated.*",
 ];
 
-const RuleOverrideSchema = z.union([
-  z.literal("off"),
-  z
-    .object({
-      severity: SeveritySchema.optional(),
-      blocking: z.boolean().optional(),
-    })
-    .strict(),
-]);
+const RuleOverrideSchema = z
+  .union([
+    z.literal("off"),
+    z
+      .object({
+        severity: SeveritySchema.optional().describe("Severidad de los hallazgos de esta regla."),
+        blocking: z.boolean().optional().describe("Si un hallazgo confirmado de esta regla bloquea la partida en modo balanced."),
+      })
+      .strict(),
+  ])
+  .describe('"off" desactiva la regla; { "severity", "blocking" } ajusta su severidad o su bloqueo.');
 
 export const ConfigSchema = z
   .object({
-    $schema: z.string().optional(),
-    mode: z.enum(["advisory", "balanced"]).default("advisory"),
-    include: z.array(z.string()).default(["**/*"]),
-    exclude: z.array(z.string()).default(DEFAULT_EXCLUDE),
-    rules: z.record(z.string(), RuleOverrideSchema).default({}),
+    $schema: z.string().optional().describe("JSON Schema de este archivo: da autocompletado y ayuda en el editor."),
+    mode: z
+      .enum(["advisory", "balanced"])
+      .default("advisory")
+      .describe("advisory solo informa; balanced bloquea (código de salida 1) los graves errores confirmados."),
+    include: z.array(z.string()).default(["**/*"]).describe("Patrones glob de los archivos que se analizan."),
+    exclude: z
+      .array(z.string())
+      .default(DEFAULT_EXCLUDE)
+      .describe("Patrones glob que se ignoran. Reemplaza la lista por defecto: si la cambias, conserva lo que quieras seguir ignorando."),
+    rules: z
+      .record(z.string(), RuleOverrideSchema)
+      .default({})
+      .describe('Ajustes por regla, con su ID como clave (p. ej. "DEBUG-001": "off"). La lista de reglas está en el README.'),
     ai: z
       .object({
-        enabled: z.boolean().default(false),
+        enabled: z
+          .boolean()
+          .default(false)
+          .describe("Solo informativo: la IA se activa al ejecutar con --ai o CODECHESS_AI=1, nunca desde este archivo."),
         /** ollama: modelo local, gratis (ADR-009). El agente de código no necesita proveedor (ADR-010). */
-        provider: z.enum(["ollama"]).default("ollama"),
+        provider: z
+          .enum(["ollama"])
+          .default("ollama")
+          .describe("Proveedor de --ai. Por ahora solo ollama; tu agente de código no necesita proveedor."),
         /** Por defecto: el modelo recomendado para la memoria del equipo. */
-        model: z.string().optional(),
+        model: z
+          .string()
+          .optional()
+          .describe("Modelo de Ollama (p. ej. qwen2.5-coder:14b). Sin definir, se usa el recomendado para tu memoria (ver ai doctor)."),
         /** Tope duro: la configuración viaja con el repo y no debe poder pedir prompts enormes. */
-        maxInputTokens: z.number().int().positive().max(200_000).default(30_000),
-        exclude: z.array(z.string()).default([]),
+        maxInputTokens: z
+          .number()
+          .int()
+          .positive()
+          .max(200_000)
+          .default(30_000)
+          .describe("Presupuesto de tokens de entrada por commit (máximo 200000)."),
+        exclude: z
+          .array(z.string())
+          .default([])
+          .describe("Patrones glob que nunca se envían a la IA; se suman a las rutas sensibles (.env, claves…)."),
         ollama: z
           .object({
             /** Por defecto: OLLAMA_HOST o http://127.0.0.1:11434. */
-            host: z.string().optional(),
+            host: z
+              .string()
+              .optional()
+              .describe("Host local de Ollama, sin ruta (por defecto http://127.0.0.1:11434). Uno remoto se define con OLLAMA_HOST."),
             /** Ventana de contexto que se pide a Ollama (tokens). */
-            numCtx: z.number().int().min(4096).default(16_384),
+            numCtx: z.number().int().min(4096).default(16_384).describe("Ventana de contexto que se pide a Ollama, en tokens."),
+            batchSize: z
+              .number()
+              .int()
+              .min(1)
+              .max(40)
+              .default(5)
+              .describe("Jugadas por petición a Ollama. Lotes chicos responden antes y fallan menos; los que fallan se reintentan."),
           })
           .strict()
-          .prefault({}),
+          .prefault({})
+          .describe("Opciones del modelo local con Ollama."),
       })
       .strict()
-      .prefault({}),
+      .prefault({})
+      .describe("Evaluación opcional con IA."),
     report: z
       .object({
-        format: z.enum(["pretty", "json", "html"]).default("pretty"),
-        language: z.enum(["es"]).default("es"),
+        format: z
+          .enum(["pretty", "json", "html"])
+          .default("pretty")
+          .describe("Formato por defecto de review: pretty (terminal), json o html."),
+        language: z.enum(["es"]).default("es").describe("Idioma del reporte (por ahora solo español)."),
       })
       .strict()
-      .prefault({}),
+      .prefault({})
+      .describe("Salida del reporte."),
     limits: z
       .object({
-        maxMovesPerGame: z.number().int().positive().default(50),
-        maxPliesPerMove: z.number().int().positive().default(40),
-        maxChangedLinesPerMove: z.number().int().positive().default(1500),
+        maxMovesPerGame: z.number().int().positive().default(50).describe("Máximo de movimientos (commits) por partida."),
+        maxPliesPerMove: z.number().int().positive().default(40).describe("Máximo de jugadas (funciones, clases…) por movimiento."),
+        maxChangedLinesPerMove: z
+          .number()
+          .int()
+          .positive()
+          .default(1500)
+          .describe("Máximo de líneas cambiadas por movimiento."),
       })
       .strict()
-      .prefault({}),
+      .prefault({})
+      .describe("Límites para partidas grandes."),
   })
-  .strict();
+  .strict()
+  .describe("Configuración de CodeChess (codechess.config.json, en la raíz del repositorio).");
 
 export type Config = z.infer<typeof ConfigSchema>;
 export type RuleOverride = z.infer<typeof RuleOverrideSchema>;
@@ -186,4 +238,13 @@ export function aiExclusionFilter(config: Pick<Config, "ai">): (path: string) =>
 
 export function configJsonSchema(): unknown {
   return z.toJSONSchema(ConfigSchema, { io: "input", unrepresentable: "any" });
+}
+
+/**
+ * Contenido de `codechess.config.json` que escribe `init`: todas las opciones con sus
+ * valores por defecto, tomados del propio esquema para que no se desfasen.
+ */
+export function defaultConfigFile(schemaUrl: string): Record<string, unknown> {
+  const defaults = ConfigSchema.parse({});
+  return { $schema: schemaUrl, ...defaults };
 }

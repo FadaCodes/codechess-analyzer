@@ -87,6 +87,30 @@ describe("codechess (binario compilado)", () => {
     expect(r.stderr).toContain("tokens de entrada");
   });
 
+  it("sin configuración, review sugiere init; init la crea en la raíz y review la usa sin avisos", async () => {
+    const before = await cli("review", "HEAD", "--no-eslint");
+    expect(before.stdout).toContain("@fadacode/codechess-analyzer init");
+    expect(before.stderr).toBe("");
+
+    const fromSub = await execa("node", [CLI, "init"], { cwd: join(dir, "src"), reject: false, env: { NO_COLOR: "1" } });
+    expect(fromSub.exitCode).toBe(0);
+    expect(fromSub.stdout).toContain("Creado");
+    const written = JSON.parse(readFileSync(join(dir, "codechess.config.json"), "utf8")) as { $schema: string; ai: { ollama: { batchSize: number } } };
+    expect(written.$schema).toBe(`https://unpkg.com/@fadacode/codechess-analyzer@${version}/schema/config.json`);
+    expect(written.ai.ollama.batchSize).toBe(5);
+
+    const again = await cli("init");
+    expect(again.exitCode).toBe(2);
+    expect(again.stderr).toContain("--force");
+    noStackTrace(again.stderr);
+
+    const after = await cli("review", "HEAD", "--no-eslint");
+    rmSync(join(dir, "codechess.config.json"));
+    expect(after.exitCode).toBe(0);
+    expect(after.stderr).toBe("");
+    expect(after.stdout).not.toContain("Sin codechess.config.json");
+  });
+
   it("una configuración con el modo por API retirado se explica sin traza", async () => {
     writeFileSync(join(dir, "codechess.config.json"), JSON.stringify({ ai: { provider: "anthropic" } }));
     const r = await cli("review", "HEAD", "--no-eslint");

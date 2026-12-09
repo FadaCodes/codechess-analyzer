@@ -3,10 +3,12 @@
   "type": "object",
   "properties": {
     "$schema": {
+      "description": "JSON Schema de este archivo: da autocompletado y ayuda en el editor.",
       "type": "string"
     },
     "mode": {
       "default": "advisory",
+      "description": "advisory solo informa; balanced bloquea (código de salida 1) los graves errores confirmados.",
       "type": "string",
       "enum": [
         "advisory",
@@ -17,6 +19,7 @@
       "default": [
         "**/*"
       ],
+      "description": "Patrones glob de los archivos que se analizan.",
       "type": "array",
       "items": {
         "type": "string"
@@ -33,6 +36,7 @@
         "**/*.min.js",
         "**/*.generated.*"
       ],
+      "description": "Patrones glob que se ignoran. Reemplaza la lista por defecto: si la cambias, conserva lo que quieras seguir ignorando.",
       "type": "array",
       "items": {
         "type": "string"
@@ -40,6 +44,7 @@
     },
     "rules": {
       "default": {},
+      "description": "Ajustes por regla, con su ID como clave (p. ej. \"DEBUG-001\": \"off\"). La lista de reglas está en el README.",
       "type": "object",
       "propertyNames": {
         "type": "string"
@@ -54,6 +59,7 @@
             "type": "object",
             "properties": {
               "severity": {
+                "description": "Severidad de los hallazgos de esta regla.",
                 "type": "string",
                 "enum": [
                   "info",
@@ -64,57 +70,75 @@
                 ]
               },
               "blocking": {
+                "description": "Si un hallazgo confirmado de esta regla bloquea la partida en modo balanced.",
                 "type": "boolean"
               }
             },
             "additionalProperties": false
           }
-        ]
+        ],
+        "description": "\"off\" desactiva la regla; { \"severity\", \"blocking\" } ajusta su severidad o su bloqueo."
       }
     },
     "ai": {
+      "description": "Evaluación opcional con IA.",
       "default": {},
       "type": "object",
       "properties": {
         "enabled": {
           "default": false,
+          "description": "Solo informativo: la IA se activa al ejecutar con --ai o CODECHESS_AI=1, nunca desde este archivo.",
           "type": "boolean"
         },
         "provider": {
           "default": "ollama",
+          "description": "Proveedor de --ai. Por ahora solo ollama; tu agente de código no necesita proveedor.",
           "type": "string",
           "enum": [
             "ollama"
           ]
         },
         "model": {
+          "description": "Modelo de Ollama (p. ej. qwen2.5-coder:14b). Sin definir, se usa el recomendado para tu memoria (ver ai doctor).",
           "type": "string"
         },
         "maxInputTokens": {
           "default": 30000,
+          "description": "Presupuesto de tokens de entrada por commit (máximo 200000).",
           "type": "integer",
           "exclusiveMinimum": 0,
           "maximum": 200000
         },
         "exclude": {
           "default": [],
+          "description": "Patrones glob que nunca se envían a la IA; se suman a las rutas sensibles (.env, claves…).",
           "type": "array",
           "items": {
             "type": "string"
           }
         },
         "ollama": {
+          "description": "Opciones del modelo local con Ollama.",
           "default": {},
           "type": "object",
           "properties": {
             "host": {
+              "description": "Host local de Ollama, sin ruta (por defecto http://127.0.0.1:11434). Uno remoto se define con OLLAMA_HOST.",
               "type": "string"
             },
             "numCtx": {
               "default": 16384,
+              "description": "Ventana de contexto que se pide a Ollama, en tokens.",
               "type": "integer",
               "minimum": 4096,
               "maximum": 9007199254740991
+            },
+            "batchSize": {
+              "default": 5,
+              "description": "Jugadas por petición a Ollama. Lotes chicos responden antes y fallan menos; los que fallan se reintentan.",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 40
             }
           },
           "additionalProperties": false
@@ -123,11 +147,13 @@
       "additionalProperties": false
     },
     "report": {
+      "description": "Salida del reporte.",
       "default": {},
       "type": "object",
       "properties": {
         "format": {
           "default": "pretty",
+          "description": "Formato por defecto de review: pretty (terminal), json o html.",
           "type": "string",
           "enum": [
             "pretty",
@@ -137,6 +163,7 @@
         },
         "language": {
           "default": "es",
+          "description": "Idioma del reporte (por ahora solo español).",
           "type": "string",
           "enum": [
             "es"
@@ -146,23 +173,27 @@
       "additionalProperties": false
     },
     "limits": {
+      "description": "Límites para partidas grandes.",
       "default": {},
       "type": "object",
       "properties": {
         "maxMovesPerGame": {
           "default": 50,
+          "description": "Máximo de movimientos (commits) por partida.",
           "type": "integer",
           "exclusiveMinimum": 0,
           "maximum": 9007199254740991
         },
         "maxPliesPerMove": {
           "default": 40,
+          "description": "Máximo de jugadas (funciones, clases…) por movimiento.",
           "type": "integer",
           "exclusiveMinimum": 0,
           "maximum": 9007199254740991
         },
         "maxChangedLinesPerMove": {
           "default": 1500,
+          "description": "Máximo de líneas cambiadas por movimiento.",
           "type": "integer",
           "exclusiveMinimum": 0,
           "maximum": 9007199254740991
@@ -171,5 +202,6 @@
       "additionalProperties": false
     }
   },
-  "additionalProperties": false
+  "additionalProperties": false,
+  "description": "Configuración de CodeChess (codechess.config.json, en la raíz del repositorio)."
 }

@@ -135,6 +135,27 @@ describe("configJsonSchema", () => {
       expect.arrayContaining(["mode", "include", "exclude", "rules", "ai", "report", "limits"]),
     );
   });
+
+  it("cada opción tiene una descripción, para la ayuda del editor", () => {
+    type Node = { description?: string; properties?: Record<string, Node> };
+    const missing: string[] = [];
+    const walk = (node: Node, path: string) => {
+      for (const [key, child] of Object.entries(node.properties ?? {})) {
+        if (!child.description) missing.push(`${path}${key}`);
+        walk(child, `${path}${key}.`);
+      }
+    };
+    const schema = configJsonSchema() as Node;
+    walk(schema, "");
+    expect(schema.description).toBeTruthy();
+    expect(missing).toEqual([]);
+  });
+
+  it("ai.ollama.batchSize: por defecto 5, entre 1 y 40", () => {
+    expect(parseConfig({}, new Set()).config.ai.ollama.batchSize).toBe(5);
+    expect(() => parseConfig({ ai: { ollama: { batchSize: 0 } } }, new Set())).toThrow();
+    expect(() => parseConfig({ ai: { ollama: { batchSize: 41 } } }, new Set())).toThrow();
+  });
 });
 
 describe("aiExclusionFilter", () => {

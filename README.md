@@ -198,7 +198,15 @@ no confías, usa `--no-eslint`.
 
 ## Configuración (opcional)
 
-`codechess.config.json` en la raíz del repositorio:
+CodeChess funciona sin configuración. Para crear `codechess.config.json` en la raíz
+del repositorio con todas las opciones y sus valores por defecto:
+
+```bash
+npx @fadacode/codechess-analyzer init      # no sobrescribe un archivo existente; --force para reemplazarlo
+```
+
+El archivo trae `$schema`, así que tu editor autocompleta y explica cada opción. Un
+ejemplo con solo lo que cambia:
 
 ```json
 {
@@ -225,6 +233,7 @@ no confías, usa `--no-eslint`.
 | `ai.exclude` | `[]` | Rutas que nunca se envían a la IA (se suman a las sensibles) |
 | `ai.ollama.host` | `http://127.0.0.1:11434` | Solo un host local, sin ruta; uno remoto se define con `OLLAMA_HOST` |
 | `ai.ollama.numCtx` | `16384` | Ventana de contexto que se pide a Ollama |
+| `ai.ollama.batchSize` | `5` | Jugadas por petición a Ollama (1–40). Lotes chicos responden antes y fallan menos; los que fallan se reintentan |
 | `report.format` | `pretty` | Formato por defecto: `pretty`, `json` o `html` |
 | `report.language` | `es` | Idioma del reporte (por ahora solo español) |
 | `limits.maxMovesPerGame` | `50` | Máximo de movimientos (commits) por partida |

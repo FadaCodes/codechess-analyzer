@@ -1,6 +1,6 @@
 {
   "name": "@fadacode/codechess-analyzer",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Evalúa tus commits como partidas de ajedrez: clasifica cada movimiento y propone la mejor jugada.",
   "license": "Apache-2.0",
   "author": {

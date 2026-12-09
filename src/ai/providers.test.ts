@@ -90,20 +90,95 @@ const json = (status: number, body: unknown) =>
   new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } });
 
 describe("OllamaProvider", () => {
-  it("envía el schema en format, num_ctx explícito y stream: false; lee el uso de tokens", async () => {
+  it("envía el schema en format, num_ctx explícito y stream: true; lee el uso de tokens", async () => {
     const { impl, calls } = fakeFetch(() =>
-      json(200, { message: { content: JSON.stringify(validResponse) }, done_reason: "stop", prompt_eval_count: 900, eval_count: 120 }),
+      json(200, { message: { content: JSON.stringify(validResponse) }, done: true, done_reason: "stop", prompt_eval_count: 900, eval_count: 120 }),
     );
     const p = new OllamaProvider({ model: "qwen2.5-coder:7b", numCtx: 16_384, host: "127.0.0.1:11434", fetchImpl: impl });
     const r = await p.evaluateMove(input);
 
     expect(calls[0]!.url).toBe("http://127.0.0.1:11434/api/chat");
     const body = calls[0]!.body as Record<string, unknown>;
-    expect(body).toMatchObject({ model: "qwen2.5-coder:7b", stream: false, options: { num_ctx: 16_384, temperature: 0 } });
+    expect(body).toMatchObject({ model: "qwen2.5-coder:7b", stream: true, options: { num_ctx: 16_384, temperature: 0 } });
+    expect((body.options as Record<string, unknown>).seed).toBeUndefined();
     expect(body.format).toMatchObject({ type: "object", properties: { plies: expect.any(Object) } });
     expect((body.messages as Array<{ content: string }>)[0]!.content).toContain("JSON Schema");
     expect(r.usage).toEqual({ input: 900, output: 120 });
     expect(p.billing).toBe("local");
+  });
+
+  it("lee la respuesta en streaming (NDJSON en pedazos) y avisa de cada fase", async () => {
+    const text = JSON.stringify(validResponse);
+    const pieces = [text.slice(0, 10), text.slice(10, 25), text.slice(25)];
+    const lines = [
+      ...pieces.map((c) => JSON.stringify({ message: { content: c }, done: false })),
+      JSON.stringify({ message: { content: "" }, done: true, done_reason: "stop", prompt_eval_count: 50, eval_count: 3 }),
+    ].join("\n");
+    // Los bytes llegan cortados en lugares arbitrarios, incluso a mitad de una línea.
+    const bytes = new TextEncoder().encode(`${lines}\n`);
+    const stream = new ReadableStream<Uint8Array>({
+      start(c) {
+        for (let i = 0; i < bytes.length; i += 7) c.enqueue(bytes.slice(i, i + 7));
+        c.close();
+      },
+    });
+    const { impl } = fakeFetch(() => new Response(stream, { status: 200, headers: { "content-type": "application/x-ndjson" } }));
+    const events: string[] = [];
+    const p = new OllamaProvider({ model: "m", numCtx: 16_384, fetchImpl: impl });
+    const r = await p.evaluateMove(input, { onProgress: (e) => events.push(e.type === "generating" ? `generating:${e.outputTokens}` : e.type) });
+    expect(r.response).toEqual(validResponse);
+    expect(r.usage).toEqual({ input: 50, output: 3 });
+    expect(events).toEqual(["waiting", "generating:1", "generating:2", "generating:3", "validating"]);
+  });
+
+  it("en un reintento varía la generación (temperature y seed)", async () => {
+    const { impl, calls } = fakeFetch(() => json(200, { message: { content: JSON.stringify(validResponse) }, done: true }));
+    const p = new OllamaProvider({ model: "m", numCtx: 16_384, fetchImpl: impl, batchSize: 3 });
+    await p.evaluateMove(input, { attempt: 1 });
+    expect((calls[0]!.body as { options: Record<string, unknown> }).options).toMatchObject({ temperature: 0.3, seed: 1 });
+    expect(p.maxPliesPerRequest).toBe(3);
+  });
+
+  it("un error a mitad del stream es un error de Ollama", async () => {
+    const body = `${JSON.stringify({ message: { content: "{" }, done: false })}\n${JSON.stringify({ error: "model runner has unexpectedly stopped" })}\n`;
+    const { impl } = fakeFetch(() => new Response(body, { status: 200 }));
+    const p = new OllamaProvider({ model: "m", numCtx: 16_384, fetchImpl: impl });
+    await expect(p.evaluateMove(input)).rejects.toMatchObject({ kind: "api", message: expect.stringMatching(/unexpectedly stopped/) });
+  });
+
+  const withCause = (code: string) => () => Promise.reject(Object.assign(new TypeError("fetch failed"), { cause: { code } }));
+
+  it.each([
+    ["ECONNREFUSED", "network", /no está corriendo/],
+    ["ENOTFOUND", "network", /No se encontró el host/],
+    ["EAI_AGAIN", "network", /No se encontró el host/],
+    ["UND_ERR_CONNECT_TIMEOUT", "network", /no respondió a la conexión/],
+    ["EHOSTUNREACH", "network", /no respondió a la conexión/],
+    ["UND_ERR_HEADERS_TIMEOUT", "timeout", /tardó demasiado/],
+    ["UND_ERR_BODY_TIMEOUT", "timeout", /tardó demasiado/],
+    ["ECONNRESET", "network", /cerró la conexión/],
+    ["UND_ERR_SOCKET", "network", /cerró la conexión/],
+    ["EPROTO", "network", /\(EPROTO\)/],
+  ] as const)("fetch falla con %s → AiError(%s) con la causa real", async (code, kind, message) => {
+    const { impl } = fakeFetch(withCause(code));
+    const p = new OllamaProvider({ model: "m", numCtx: 16_384, host: "127.0.0.1:11434", fetchImpl: impl });
+    await expect(p.evaluateMove(input)).rejects.toMatchObject({ kind, message: expect.stringMatching(message) });
+  });
+
+  it("nuestro límite de tiempo y un corte del stream también se explican", async () => {
+    const slow = fakeFetch(() => Promise.reject(Object.assign(new Error("timeout"), { name: "TimeoutError" })));
+    const p1 = new OllamaProvider({ model: "m", numCtx: 16_384, fetchImpl: slow.impl, timeoutMs: 120_000 });
+    await expect(p1.evaluateMove(input)).rejects.toMatchObject({ kind: "timeout", message: expect.stringMatching(/más de 2 minutos/) });
+
+    const broken = new ReadableStream<Uint8Array>({
+      start(c) {
+        c.enqueue(new TextEncoder().encode(`${JSON.stringify({ message: { content: "{" } })}\n`));
+        c.error(Object.assign(new TypeError("terminated"), { cause: { code: "UND_ERR_BODY_TIMEOUT" } }));
+      },
+    });
+    const cut = fakeFetch(() => new Response(broken, { status: 200 }));
+    const p2 = new OllamaProvider({ model: "m", numCtx: 16_384, fetchImpl: cut.impl });
+    await expect(p2.evaluateMove(input)).rejects.toMatchObject({ kind: "timeout" });
   });
 
   it.each([
@@ -208,7 +283,7 @@ describe("fábrica de proveedores", () => {
 });
 
 describe("errores fatales", () => {
-  it("sin conexión o sin el modelo se deja de intentar con el resto de los movimientos", () => {
-    expect([...FATAL_AI_ERRORS].sort()).toEqual(["network", "not-found"]);
+  it("sin conexión, sin respuesta a tiempo o sin el modelo se deja de intentar con el resto de los movimientos", () => {
+    expect([...FATAL_AI_ERRORS].sort()).toEqual(["network", "not-found", "timeout"]);
   });
 });
